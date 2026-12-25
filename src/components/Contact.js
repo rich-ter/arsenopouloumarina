@@ -1,5 +1,5 @@
 import { contact } from '@/content/site';
-import desk from '@/images/desk.jpg';
+import room from '@/images/grafeio-diamesolavisis-larisa.jpg';
 import Split from './Split';
 import s from './Contact.module.css';
 
@@ -10,7 +10,7 @@ export default function Contact() {
       id="contact"
       tone="white"
       className={s.contact}
-      photo={{ src: desk, alt: imageAlt, focus: '42% 60%', placeholder: 'blur' }}
+      photo={{ src: room, alt: imageAlt, focus: '38% 100%', placeholder: 'blur' }}
       aria-labelledby="contact-title"
     >
       <p className="kicker">{kicker}</p>

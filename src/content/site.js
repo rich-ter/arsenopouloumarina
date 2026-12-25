@@ -5,32 +5,38 @@
 export const meta = {
   url: 'https://www.arsenopouloumarina.com',
   siteName: 'Μαρίνα Αρσενοπούλου – Διεπιστημονικό Κέντρο Διαμεσολάβησης',
+  latinName: 'Marina Arsenopoulou',
+  // Pages elsewhere that are about her. They tell Google which Μαρίνα Αρσενοπούλου this is.
+  profiles: [
+    'https://www.inkadil.gr/training/instructors/marina-arsenopoulou/',
+    'https://edila.gr/members/%CE%B1%CF%81%CF%83%CE%B5%CE%BD%CE%BF%CF%80%CE%BF%CF%8D%CE%BB%CE%BF%CF%85-%CE%BC%CE%B1%CF%81%CE%AF%CE%BD%CE%B1/',
+  ],
 };
 
-// What search engines show for each page. Titles stay under about 60 characters, descriptions under about 160.
-export const search = {
+// `title` and `description` are what Google shows. Keep titles under about 60 characters, descriptions under about 160.
+export const pages = {
   home: {
+    href: '/',
+    label: 'Αρχική',
     title: 'Μαρίνα Αρσενοπούλου | Διαμεσολαβητής & Δικηγόρος Λάρισα',
     description:
       'Μαρίνα Αρσενοπούλου, διαπιστευμένη διαμεσολαβήτρια και δικηγόρος στη Λάρισα. Διαμεσολάβηση σε οικογενειακές, εμπορικές, αστικές και εργασιακές διαφορές.',
   },
   services: {
+    href: '/ypiresies',
+    label: 'Υπηρεσίες',
     title: 'Διαμεσολάβηση Λάρισα: Υπηρεσίες | Μαρίνα Αρσενοπούλου',
     description:
       'Διαμεσολάβηση στη Λάρισα για οικογενειακές, εμπορικές, αστικές και εργασιακές διαφορές, σχολική διαμεσολάβηση και εκπαίδευση διαμεσολαβητών.',
   },
   practitioner: {
+    href: '/diamesolavitria',
+    label: 'Η Διαμεσολαβήτρια',
     title: 'Μαρίνα Αρσενοπούλου, Διαμεσολαβήτρια Λάρισα | Βιογραφικό',
     description:
       'Η Μαρίνα Αρσενοπούλου είναι δικηγόρος στη Λάρισα από το 1994, διαπιστευμένη διαμεσολαβήτρια στην Ελλάδα και το Ηνωμένο Βασίλειο και εκπαιδεύτρια διαμεσολαβητών.',
   },
 };
-
-export const pages = [
-  { href: '/', label: 'Αρχική' },
-  { href: '/ypiresies', label: 'Υπηρεσίες' },
-  { href: '/diamesolavitria', label: 'Η Διαμεσολαβήτρια' },
-];
 
 export const menu = {
   title: 'Μενού',
@@ -102,8 +108,9 @@ export const whyUs = {
 export const services = {
   kicker: 'Οι υπηρεσίες μας',
   title: 'Εξειδικεύσεις',
-  imageAlt: 'Η βιβλιοθήκη και το τραπέζι του γραφείου',
-  tableAlt: 'Το τραπέζι όπου γίνονται οι διαμεσολαβήσεις',
+  intro: 'Υπηρεσίες διαμεσολάβησης στη Λάρισα από τη διαμεσολαβήτρια και δικηγόρο Μαρίνα Αρσενοπούλου',
+  imageAlt: 'Η νομική βιβλιοθήκη στο γραφείο της Μαρίνας Αρσενοπούλου στη Λάρισα',
+  tableAlt: 'Η αίθουσα διαμεσολάβησης στο γραφείο της Λάρισας',
   items: [
     {
       title: 'Διαμεσολάβηση σε εμπορικές και αστικές διαφορές',
@@ -187,18 +194,18 @@ export const office = {
   kicker: 'Γκαλερί',
   title: 'Ο χώρος μας',
   photos: [
-    'Η βιβλιοθήκη και το μεγάλο τραπέζι εργασίας',
-    'Το τραπέζι των συναντήσεων με ένα βάζο λουλούδια',
-    'Η είσοδος με το γραφείο υποδοχής',
-    'Το γραφείο, με τον πίνακα της ροδιάς στον τοίχο',
-    'Λουλούδια μπροστά στη βιβλιοθήκη και μια αφίσα του Franz Marc',
-    'Καρέκλες αναμονής μπροστά σε μια μεγάλη φωτογραφία του Παρισιού',
+    'Λουλούδια στο τραπέζι μπροστά στη νομική βιβλιοθήκη του γραφείου',
+    'Η αίθουσα διαμεσολάβησης με το μεγάλο τραπέζι των συναντήσεων',
+    'Το γραφείο υποδοχής, με τις πιστοποιήσεις στα ράφια',
+    'Η νομική βιβλιοθήκη και το τραπέζι εργασίας',
+    'Λουλούδια, τα ράφια του γραφείου και μια αφίσα του Franz Marc',
+    'Ο χώρος αναμονής, μπροστά σε μια μεγάλη φωτογραφία του Παρισιού',
   ],
 };
 
 export const contact = {
   kicker: 'Επικοινωνήστε μαζί μας',
-  imageAlt: 'Το γραφείο με λουλούδια, ένα ρόδι και ένα παλιό κλειδί πάνω στο τραπέζι',
+  imageAlt: 'Το γραφείο της Μαρίνας Αρσενοπούλου στη Λάρισα, με τον πίνακα της ροδιάς και λουλούδια στο τραπέζι',
   title: 'Επικοινωνία',
   phonesLabel: 'Τηλέφωνα Επικοινωνίας',
   phones: [
@@ -211,6 +218,11 @@ export const contact = {
   address: 'Ίωνος Δραγούμη 6, Λάρισα, ΤΚ 41222',
   mapHref:
     'https://www.google.com/maps/search/?api=1&query=%CE%8A%CF%89%CE%BD%CE%BF%CF%82+%CE%94%CF%81%CE%B1%CE%B3%CE%BF%CF%8D%CE%BC%CE%B7+6%2C+%CE%9B%CE%AC%CF%81%CE%B9%CF%83%CE%B1+41222',
+};
+
+export const notFound = {
+  title: 'Η σελίδα δεν βρέθηκε',
+  text: 'Η διεύθυνση που ανοίξατε δεν υπάρχει ή έχει αλλάξει.',
 };
 
 export const credit = {

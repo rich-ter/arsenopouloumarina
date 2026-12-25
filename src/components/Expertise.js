@@ -1,5 +1,5 @@
-import { services } from '@/content/site';
-import table from '@/images/office-2.jpg';
+import { pages, services } from '@/content/site';
+import table from '@/images/grafeio-diamesolavisis-larisa-synantiseis.jpg';
 import Areas from './Areas';
 import Photo from './Photo';
 import s from './Expertise.module.css';
@@ -11,7 +11,7 @@ export default function Expertise() {
         <p className="kicker">{services.kicker}</p>
         <h2 id="expertise-title">{services.title}</h2>
       </div>
-      <Areas page="/ypiresies" />
+      <Areas page={pages.services.href} />
       <Photo
         className={s.photo}
         src={table}

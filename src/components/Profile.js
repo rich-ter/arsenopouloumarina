@@ -1,5 +1,5 @@
 import { hero, practitioner } from '@/content/site';
-import portrait from '@/images/marina-portrait.jpg';
+import portrait from '@/images/marina-arsenopoulou-dikigoros-larisa.jpg';
 import Credentials from './Credentials';
 import Split from './Split';
 import s from './Profile.module.css';
@@ -13,8 +13,9 @@ export default function Profile() {
         photo={{ src: portrait, alt: imageAlt, focus: '50% 22%', preload: true, fetchPriority: 'high' }}
       >
         <p className={`kicker ${s.kicker}`}>{kicker}</p>
-        <h1>{title}</h1>
-        <p className={s.role}>{hero.role}</p>
+        <h1>
+          {title} <span className="under">{hero.role}</span>
+        </h1>
         <Credentials />
       </Split>
       <div className={s.story}>

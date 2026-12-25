@@ -38,9 +38,9 @@
 
 .seal {
   --seal: 40rem;
-  right: -20rem;
-  bottom: -15rem;
-  opacity: 0.3;
+  right: -23rem;
+  bottom: -20rem;
+  opacity: 0.2;
 }
 
 .body {
@@ -85,8 +85,8 @@
   .seal {
     --seal: 64rem;
     right: auto;
-    left: -27rem;
-    bottom: -30rem;
-    opacity: 0.36;
+    left: -29rem;
+    bottom: -34rem;
+    opacity: 0.28;
   }
 }

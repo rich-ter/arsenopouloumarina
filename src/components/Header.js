@@ -20,7 +20,7 @@ export default function Header() {
       </Link>
 
       <nav className={s.nav} aria-label="Κύρια πλοήγηση">
-        {pages.slice(1).map(({ href, label }) => (
+        {[pages.services, pages.practitioner].map(({ href, label }) => (
           <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}>
             {label}
           </Link>

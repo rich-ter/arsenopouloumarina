@@ -1,142 +1,207 @@
 .office {
+  --gap: 0.5rem;
   padding: var(--space) var(--pad);
-  background: var(--mist);
+  background: var(--navy);
+  color: #fff;
 }
 
-/* A strip to swipe on a phone, a grid on a wide screen. */
-.grid {
+.kicker {
+  color: #cbd6e2;
+}
+
+.gallery {
+  margin-top: 1.75rem;
+}
+
+.stage {
   display: flex;
-  gap: 0.75rem;
-  margin: 1.75rem calc(var(--pad) * -1) 0;
-  padding-inline: var(--pad);
+  margin-inline: calc(var(--pad) * -1);
   overflow-x: auto;
-  scroll-padding-inline: var(--pad);
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
 
-.grid::-webkit-scrollbar {
+.stage::-webkit-scrollbar {
   display: none;
 }
 
-.grid li {
-  flex: 0 0 84%;
-  scroll-snap-align: start;
-}
-
-.grid button {
-  display: block;
-  width: 100%;
+.stage li {
+  flex: 0 0 100%;
   overflow: hidden;
-  cursor: zoom-in;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
 }
 
-.grid img {
+.stage img {
   width: 100%;
   aspect-ratio: 4 / 3;
+  max-height: calc(100svh - var(--bar) - 3rem);
   object-fit: cover;
-  transition: transform 0.9s var(--ease);
+}
+
+.controls {
+  display: none;
+}
+
+.thumbs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 0.75rem;
+}
+
+.thumbs button {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  transition: opacity 0.5s;
+}
+
+.thumbs [aria-current='true'] img {
+  opacity: 1;
 }
 
 @media (hover: hover) {
-  .grid button:hover img {
-    transform: scale(1.04);
+  .thumbs button:hover img {
+    opacity: 1;
   }
+}
+
+/* The marker slides to the photo being shown. */
+.thumbs::after {
+  --step: calc(var(--at) * (100% + var(--gap)));
+  --size: calc((100% - 5 * var(--gap)) / 6);
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.625rem;
+  width: var(--size);
+  height: 2px;
+  background: var(--brass);
+  transform: translateX(var(--step));
+  transition: transform 0.6s var(--ease);
 }
 
 @media (min-width: 64rem) {
-  .grid {
+  .office {
+    --gap: 0.75rem;
+  }
+
+  .gallery {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin: 3rem 0 0;
-    padding: 0;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 1fr);
+    gap: var(--gap);
+    margin-top: 3rem;
   }
 
-  .grid img {
+  .stage {
+    grid-area: 1 / 1;
+    display: grid;
+    width: 100%;
     aspect-ratio: 3 / 2;
+    max-height: calc(100svh - var(--bar) - 3rem);
+    margin: 0;
+    overflow: hidden;
+  }
+
+  /* The photo that leaves stays put underneath until the new one has faded in over it. */
+  .stage li {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    transition: visibility 0s 1s;
+  }
+
+  .stage .on {
+    z-index: 1;
+    visibility: visible;
+    transition: none;
+    animation: fade 1s var(--ease);
+  }
+
+  .stage .on img {
+    animation: settle 2s var(--ease);
+  }
+
+  .stage img {
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .controls {
+    grid-area: 1 / 1;
+    z-index: 2;
+    place-self: end;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    color: var(--navy);
+  }
+
+  .controls p {
+    min-width: 3rem;
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .controls button {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+
+  .controls button:hover {
+    background: var(--brass);
+  }
+
+  .controls button:focus-visible {
+    outline-offset: -6px;
+  }
+
+  /* As tall as the large photo, whatever that comes to. */
+  .thumbs {
+    contain: size;
+    grid-template: repeat(6, minmax(0, 1fr)) / minmax(0, 1fr);
+    margin: 0;
+  }
+
+  .thumbs button {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .thumbs::after {
+    inset: 0 auto auto 0;
+    width: 3px;
+    height: var(--size);
+    transform: translateY(var(--step));
   }
 }
 
-.box {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  border: 0;
-  background: var(--deep);
-  color: #fff;
-  overflow: hidden;
-}
-
-.box[open] {
-  animation: open 0.35s var(--ease);
-}
-
-@keyframes open {
+@keyframes fade {
   from {
     opacity: 0;
   }
 }
 
-.box::backdrop {
-  background: var(--deep);
-}
-
-.strip {
-  display: flex;
-  height: 100%;
-  overflow-x: auto;
-  overscroll-behavior: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.strip::-webkit-scrollbar {
-  display: none;
-}
-
-.strip li {
-  flex: 0 0 100%;
-  display: grid;
-  place-items: center;
-  height: 100%;
-  padding-block: 4.5rem 6rem;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-}
-
-.strip img {
-  width: min(100vw, calc((100dvh - 10.5rem) * 1.5));
-}
-
-.controls {
-  position: absolute;
-  left: 50%;
-  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  transform: translateX(-50%);
-}
-
-.controls p {
-  min-width: 4rem;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-.box button {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-}
-
-.close {
-  position: absolute;
-  top: max(0.5rem, env(safe-area-inset-top, 0px));
-  right: calc(var(--pad) - 0.9rem);
+@keyframes settle {
+  from {
+    transform: scale(1.04);
+  }
 }

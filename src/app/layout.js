@@ -1,9 +1,8 @@
 import localFont from 'next/font/local';
-import { meta, search } from '@/content/site';
+import { meta, pages } from '@/content/site';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
-import StructuredData from '@/components/StructuredData';
 import './globals.css';
 
 const serif = localFont({
@@ -26,8 +25,8 @@ const origin = VERCEL_ENV === 'preview' && VERCEL_BRANCH_URL ? `https://${VERCEL
 
 export const metadata = {
   metadataBase: new URL(origin),
-  title: search.home.title,
-  description: search.home.description,
+  title: pages.home.title,
+  description: pages.home.description,
   openGraph: { type: 'website', locale: 'el_GR', siteName: meta.siteName },
 };
 
@@ -44,7 +43,6 @@ export default function RootLayout({ children }) {
         {children}
         <Contact />
         <Footer />
-        <StructuredData />
       </body>
     </html>
   );

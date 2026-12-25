@@ -1,5 +1,5 @@
 import { training } from '@/content/site';
-import reading from '@/images/reading.jpg';
+import reading from '@/images/marina-arsenopoulou-ekpaidefsi-diamesolaviton.jpg';
 import Photo from './Photo';
 import s from './Training.module.css';
 

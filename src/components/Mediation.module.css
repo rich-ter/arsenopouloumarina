@@ -19,6 +19,9 @@
   }
 
   .text h2 {
+    position: sticky;
+    top: calc(var(--bar) + 2.5rem);
+    align-self: start;
     max-width: 8em;
   }
 }

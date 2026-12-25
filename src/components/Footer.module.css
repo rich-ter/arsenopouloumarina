@@ -1,20 +1,10 @@
 .footer {
-  position: relative;
-  isolation: isolate;
+  --rule: 1px solid rgb(255 255 255 / 0.16);
   display: grid;
-  gap: 2.5rem;
-  padding: 3.25rem var(--pad) max(3rem, env(safe-area-inset-bottom, 0px));
+  gap: 2.25rem;
+  padding: 3.25rem var(--pad) max(2.5rem, env(safe-area-inset-bottom, 0px));
   background: var(--navy);
   color: #fff;
-  overflow: clip;
-}
-
-.seal {
-  --seal: 42rem;
-  z-index: -1;
-  right: -22rem;
-  bottom: -20rem;
-  opacity: 0.3;
 }
 
 .brand p:first-child {
@@ -28,15 +18,19 @@
   color: #cbd6e2;
 }
 
-.footer h2 {
-  margin-bottom: 0.7rem;
+.footer nav {
+  padding-top: 1.75rem;
+  border-top: var(--rule);
+}
+
+.footer nav p,
+.credit p {
   color: #9fb1c3;
-  font-family: var(--sans);
   font-size: 1.0625rem;
-  letter-spacing: 0;
 }
 
 .footer ul {
+  margin-top: 0.6rem;
   columns: 2;
   column-gap: 1.5rem;
 }
@@ -59,23 +53,36 @@
   text-underline-offset: 0.25em;
 }
 
-.footer img {
-  width: 11.5rem;
+.credit {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  padding-top: 1.75rem;
+  border-top: var(--rule);
+}
+
+.credit img {
+  width: 11rem;
   filter: brightness(0) invert(1);
 }
 
 @media (min-width: 64rem) {
   .footer {
-    grid-template-columns: 5fr 4fr auto;
-    gap: clamp(3rem, 6vw, 7rem);
-    padding-block: 5rem 4.5rem;
+    grid-template-columns: 5fr 6fr;
+    gap: 4.5rem clamp(3rem, 7vw, 8rem);
+    padding-block: 5.5rem 3rem;
   }
 
-  .seal {
-    --seal: 58rem;
-    right: auto;
-    left: -24rem;
-    bottom: -36rem;
-    opacity: 0.32;
+  .footer nav {
+    padding: 0;
+    border: 0;
+  }
+
+  .credit {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2.25rem;
   }
 }

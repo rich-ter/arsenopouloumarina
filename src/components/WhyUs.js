@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { pages, whyUs } from '@/content/site';
-import shelves from '@/images/certificates.jpg';
+import shelves from '@/images/marina-arsenopoulou-pistopoiiseis.jpg';
 import s from './WhyUs.module.css';
 
 export default function WhyUs() {
   const { title, points, closing, imageAlt } = whyUs;
-  const marina = pages[2];
+  const marina = pages.practitioner;
   return (
     <section id="why-us" aria-labelledby="why-title">
       <div className={s.reasons}>

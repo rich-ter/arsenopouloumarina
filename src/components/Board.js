@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { mediation } from '@/content/site';
-import board from '@/images/whiteboard.jpg';
+import board from '@/images/marina-arsenopoulou-mediation.jpg';
 import s from './Board.module.css';
 
 // Marina at the whiteboard with "Mediation" written on it, edge to edge. Used on every page.

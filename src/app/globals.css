@@ -71,6 +71,17 @@
     line-height: 1.1;
   }
 
+  /* Lines set small under the title: name, role, city. Part of the heading, so search engines read them together. */
+  .under {
+    display: block;
+    margin-top: 0.75rem;
+    font-family: var(--sans);
+    font-size: clamp(1.125rem, 1.02rem + 0.42vw, 1.5rem);
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-wrap: pretty;
+  }
+
   h2 {
     font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem);
     line-height: 1.14;
@@ -182,6 +193,20 @@
       border-color: #fff;
       color: var(--navy);
     }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 1.4rem;
+  }
+
+  /* The page shown for an address that doesn't exist. */
+  .missing {
+    padding: calc(var(--space) * 1.4) var(--pad);
+    background: var(--navy);
+    color: #fff;
   }
 
   .skip {

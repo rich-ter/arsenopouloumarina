@@ -1,5 +1,5 @@
 import { contact, hero } from '@/content/site';
-import marina from '@/images/marina-table.jpg';
+import marina from '@/images/marina-arsenopoulou-diamesolavitria-larisa.jpg';
 import Credentials from './Credentials';
 import Icon from './Icon';
 import Split from './Split';
@@ -13,12 +13,13 @@ export default function Hero() {
       className={s.hero}
       photo={{ src: marina, alt: hero.imageAlt, focus: 'var(--face)', preload: true, fetchPriority: 'high' }}
     >
-      <h1>{hero.title}</h1>
-      <p className={s.name}>
-        {hero.name}
-        <span>{hero.role}</span>
-      </p>
-      <div className={s.actions}>
+      <h1>
+        {hero.title}{' '}
+        <span className={`under ${s.name}`}>
+          {hero.name} <span>{hero.role}</span>
+        </span>
+      </h1>
+      <div className={`actions ${s.actions}`}>
         <a className="button light" href="#contact">
           {contact.title}
         </a>

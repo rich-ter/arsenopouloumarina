@@ -1,14 +1,11 @@
 import Board from '@/components/Board';
 import Office from '@/components/Office';
 import Profile from '@/components/Profile';
-import { meta, pages, search } from '@/content/site';
+import StructuredData from '@/components/StructuredData';
+import { pages } from '@/content/site';
+import { metadataFor } from '@/lib/seo';
 
-const { href } = pages[2];
-
-export const metadata = {
-  ...search.practitioner,
-  alternates: { canonical: meta.url + href },
-};
+export const metadata = metadataFor(pages.practitioner);
 
 export default function Page() {
   return (
@@ -16,6 +13,7 @@ export default function Page() {
       <Profile />
       <Board />
       <Office />
+      <StructuredData page={pages.practitioner} />
     </main>
   );
 }

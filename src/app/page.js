@@ -2,12 +2,14 @@ import Expertise from '@/components/Expertise';
 import Figures from '@/components/Figures';
 import Hero from '@/components/Hero';
 import Mediation from '@/components/Mediation';
+import StructuredData from '@/components/StructuredData';
 import WhyUs from '@/components/WhyUs';
-import { meta, search } from '@/content/site';
+import { pages } from '@/content/site';
+import { metadataFor } from '@/lib/seo';
 
-export const metadata = { ...search.home, alternates: { canonical: meta.url } };
+export const metadata = metadataFor(pages.home);
 
-export default function Home() {
+export default function Page() {
   return (
     <main id="main">
       <Hero />
@@ -15,6 +17,7 @@ export default function Home() {
       <Expertise />
       <Mediation />
       <WhyUs />
+      <StructuredData page={pages.home} />
     </main>
   );
 }
