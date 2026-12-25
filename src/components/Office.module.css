@@ -1,147 +1,232 @@
-.office {
-  padding-block: calc(var(--gap) * 0.8);
-}
-
-.head {
-  align-items: end;
-  padding-bottom: clamp(1.75rem, 3vw, 3rem);
-}
-
-.titles {
-  grid-column: 1 / 11;
-}
-
-.steps {
-  grid-column: 11 / -1;
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-}
-
-.steps button,
-.door {
+.band {
+  --d: min(76vw, 32rem);
   display: grid;
-  flex: none;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background: var(--chalk);
-  color: var(--ink);
-  transition:
-    background-color 0.2s,
-    color 0.2s;
+  align-items: center;
+  min-height: clamp(20rem, 96vw, 42rem);
 }
 
-.steps button:hover,
-.door:hover {
-  background: var(--pome);
-  color: #fff;
+/* An arch and a bowl pass through each other and add up to a full circle on the way. */
+.arch,
+.bowl {
+  left: 50%;
+  width: var(--d);
+  height: calc(var(--d) / 2);
+  margin-left: calc(var(--d) / -2);
+  animation: turn 18s linear infinite;
 }
 
-.stage {
-  --ratio: 1.5027;
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: clip;
-  background: var(--plaster-deep);
-  touch-action: pan-y;
-  user-select: none;
-  container-type: size;
+.arch {
+  bottom: 50%;
+  border-radius: 100vmax 100vmax 0 0;
+  translate: calc(sin(var(--t)) * var(--d) * 0.34);
 }
 
-.slide {
-  position: absolute;
-  inset: 0;
-  visibility: hidden;
+.bowl {
+  top: 50%;
+  border-radius: 0 0 100vmax 100vmax;
+  translate: calc(sin(var(--t)) * var(--d) * -0.34);
 }
 
-.slide[data-current='true'] {
-  visibility: visible;
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
-.slide img {
-  position: absolute;
-  inset: 0;
+.grid li {
+  aspect-ratio: 1;
+  background: var(--b);
+}
+
+.grid li:nth-child(4n + 1),
+.grid li:nth-child(4n) {
+  background: var(--a);
+}
+
+.grid button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+  animation: mould 20s calc(var(--i) * -3.36s) infinite;
+}
+
+.grid button:focus-visible {
+  outline-offset: -8px;
+  outline-color: #fff;
+}
+
+.grid img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--focus);
+  transition: scale 0.8s var(--ease);
 }
 
-/* Same arithmetic as object-fit: cover, so the button stays in the doorway at any crop. */
-.door {
-  --pw: max(100cqw, 100cqh * var(--ratio));
-  --ph: max(100cqh, 100cqw / var(--ratio));
-  position: absolute;
-  z-index: 3;
-  left: calc((100cqw - var(--pw)) * var(--focus) + var(--pw) * var(--ax));
-  top: calc((100cqh - var(--ph)) * 0.5 + var(--ph) * var(--ay));
-  margin: -1.625rem 0 0 -1.625rem;
-  animation: ready 0.5s 0.15s both;
-}
-
-@keyframes ready {
-  from {
-    opacity: 0;
-    transform: scale(0.7);
+@media (hover: hover) {
+  .grid button:hover img {
+    scale: 1.06;
   }
+}
+
+.grid[data-live='false'] button {
+  animation-play-state: paused;
+}
+
+/* Circle, leaf, arch, quarter, and back. The six are out of step, so there is always one on the move. */
+@keyframes mould {
+  0%,
+  18% {
+    border-radius: 50% 50% 50% 50%;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  25%,
+  43% {
+    border-radius: 0% 100% 0% 100%;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  50%,
+  68% {
+    border-radius: 50% 50% 0% 0%;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  75%,
+  93% {
+    border-radius: 100% 0% 0% 0%;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  100% {
+    border-radius: 50% 50% 50% 50%;
+  }
+}
+
+.box {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%);
+  overflow: hidden;
+}
+
+.box::backdrop {
+  background: none;
 }
 
 .strip {
-  padding-top: 0.75rem;
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-.strip ul {
-  grid-column: 1 / -1;
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip li {
+  flex: 0 0 100%;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(0.35rem, 0.8vw, 0.75rem);
-}
-
-.strip button {
-  display: block;
-  position: relative;
-  width: 100%;
-  padding-bottom: 0.5rem;
+  place-items: center;
+  height: 100%;
+  padding-bottom: 9rem;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
 }
 
 .strip img {
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  opacity: 0.55;
-  transition: opacity 0.3s;
+  width: min(100vw, calc((100dvh - 14rem) * 1.5));
 }
 
-.strip button:hover img,
-.strip button[aria-current] img {
-  opacity: 1;
+/* One circle on the line: its left half goes back, its right half goes on. */
+.dial {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 8rem;
+  height: 8rem;
+  margin-left: -4rem;
 }
 
-.strip button::after {
+.dial button {
+  display: grid;
+  place-items: center;
+  border-radius: 100vmax 0 0 100vmax;
+  background: var(--b);
+  color: var(--a);
+}
+
+.dial button + button {
+  border-radius: 0 100vmax 100vmax 0;
+  background: var(--a);
+  color: var(--b);
+}
+
+.dial button::before {
+  content: '';
+  width: 0.95rem;
+  height: 0.95rem;
+  border: solid currentColor;
+  border-width: 0 0 2.5px 2.5px;
+  rotate: 45deg;
+  transition: translate 0.25s var(--ease);
+}
+
+.dial button + button::before {
+  rotate: 225deg;
+}
+
+.dial button:active::before {
+  translate: -4px 0;
+}
+
+.dial button + button:active::before {
+  translate: 4px 0;
+}
+
+.close {
+  position: absolute;
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  right: 0.75rem;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--a);
+  color: var(--b);
+}
+
+.close::before,
+.close::after {
   content: '';
   position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: var(--birch);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s var(--settle);
+  inset: calc(50% - 1.25px) 0.95rem;
+  height: 2.5px;
+  background: currentColor;
+  rotate: 45deg;
 }
 
-.strip button[aria-current]::after {
-  transform: none;
+.close::after {
+  rotate: -45deg;
 }
 
 @media (min-width: 60rem) {
-  .door {
-    width: 4.25rem;
-    height: 4.25rem;
-    margin: -2.125rem 0 0 -2.125rem;
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .stage {
-    aspect-ratio: auto;
-    height: min(86svh, 58vw);
+  .grid li:nth-child(n) {
+    background: var(--b);
+  }
+
+  .grid li:nth-child(odd) {
+    background: var(--a);
   }
 }

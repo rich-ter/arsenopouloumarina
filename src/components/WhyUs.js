@@ -1,38 +1,46 @@
 import Image from 'next/image';
 import { whyUs } from '@/content/site';
 import shelves from '@/images/certificates.jpg';
+import Count from './Count';
+import Field from './Field';
+import Heading from './Heading';
+import Point from './Point';
 import s from './WhyUs.module.css';
 
 export default function WhyUs() {
+  const { title, points, closing, figures, imageAlt } = whyUs;
   return (
-    <section id="why-us" className={`plaster ${s.why}`} aria-labelledby="why-title">
-      <div className={`grid ${s.body}`}>
-        <Image
-          className={s.photo}
-          src={shelves}
-          alt={whyUs.imageAlt}
-          placeholder="blur"
-          sizes="(min-width: 60rem) 46vw, 100vw"
-        />
-        <div className={s.text}>
-          <h2 id="why-title" className="heading">
-            {whyUs.title}
-          </h2>
-          {whyUs.reasons.map((reason) => (
-            <p key={reason}>{reason}</p>
+    <section id="why-us" aria-labelledby="why-title">
+      <Field className={s.board}>
+        <div className={s.head}>
+          <Heading id="why-title" lines={title} />
+        </div>
+        <dl>
+          {figures.map(({ value, label }) => (
+            <div key={label} className={s.cell}>
+              <dt className="flip">{label}</dt>
+              <dd className="flip">
+                <Count value={value} />
+              </dd>
+            </div>
           ))}
-          <p className={s.closing}>{whyUs.closing}</p>
+        </dl>
+        <span className={`shape ${s.roller}`} aria-hidden="true" />
+      </Field>
+
+      <div className={s.pair}>
+        <Image src={shelves} alt={imageAlt} placeholder="blur" sizes="(min-width: 60rem) 50vw, 100vw" />
+        <div className={s.points}>
+          {points.map((point) => (
+            <Point key={point.open} {...point} />
+          ))}
         </div>
       </div>
 
-      <dl className={`grid ${s.figures}`}>
-        {whyUs.figures.map(({ value, label }) => (
-          <div key={label} className={s.figure}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <Field className={s.closing}>
+        <span className={`shape ${s.sun}`} aria-hidden="true" />
+        <p className="say flip">{closing}</p>
+      </Field>
     </section>
   );
 }

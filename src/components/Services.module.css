@@ -1,87 +1,223 @@
-.head {
-  padding: var(--gap) var(--pad) clamp(2.5rem, 6vw, 4rem);
+.services {
+  position: relative;
 }
 
-.service h3 {
-  padding: 2rem var(--pad) 0;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 350;
-  font-size: var(--step-2);
-  line-height: 1.12;
-  letter-spacing: -0.008em;
+.stage {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: max(46svh, 17rem);
+  transition: height 0.62s var(--shut);
+}
+
+/* Make room to read. */
+.stage[data-open='true'] {
+  height: max(32svh, 12.5rem);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.title {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+  padding: 0 var(--pad) 1.6rem;
+}
+
+/* On a phone the title parts like a curtain while someone is reading, and leaves the stage to the shapes. */
+@media (max-width: 59.99rem) {
+  .title :global(.kicker) {
+    transition: opacity 0.4s;
+  }
+
+  .title h1 > span,
+  .title h1::after {
+    transition-duration: 0.8s;
+  }
+
+  .stage[data-open='true'] :global(.kicker) {
+    opacity: 0;
+  }
+
+  .stage[data-open='true'] h1 > span {
+    translate: -60vw 0;
+  }
+
+  .stage[data-open='true'] h1::after {
+    translate: 60vw 0;
+  }
+}
+
+.list {
+  overflow-anchor: none;
+}
+
+.item {
+  border-bottom: 2px solid var(--a);
+  background: var(--b);
+  color: var(--a);
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+
+.item[data-open='true'] {
+  background: var(--a);
+  color: var(--b);
+}
+
+.item h2 {
+  font: inherit;
+}
+
+.item button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.05rem var(--pad) 1.15rem;
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  font-size: clamp(1.4375rem, 1.08rem + 1.5vw, 2.5rem);
+  line-height: 1.09;
+  letter-spacing: -0.012em;
+  text-align: left;
   text-wrap: balance;
 }
 
-.service p {
-  padding: 1.1rem var(--pad) 4rem;
+.item button:focus-visible {
+  outline-offset: -6px;
 }
 
-.inline {
-  display: flow-root;
-  overflow: clip;
-  background-size: 900px auto;
+/* A plus sign on a disc. The disc fills in for the subject that is on stage. */
+.item i {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(currentColor, currentColor) no-repeat 50% 50% / 0 0;
+  transition: background-size 0.45s var(--ease);
 }
 
-.inline > * {
-  width: min(100%, 30rem);
-  margin: -7% auto;
+.item i::before,
+.item i::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) 0.72rem;
+  height: 2px;
+  background: currentColor;
+  transition:
+    rotate 0.45s var(--ease),
+    background-color 0.35s;
 }
 
-.floor {
-  display: none;
+.item i::after {
+  rotate: 90deg;
+}
+
+.item[data-shown='true'] i {
+  background-size: 110% 110%;
+}
+
+.item[data-shown='true'] i::before,
+.item[data-shown='true'] i::after {
+  background: var(--b);
+}
+
+.item[data-open='true'] i::before,
+.item[data-open='true'] i::after {
+  background: var(--a);
+}
+
+.item[data-open='true'] i::after {
+  rotate: 0deg;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.62s var(--shut),
+    visibility 0s 0.62s;
+}
+
+.item[data-open='true'] .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.62s var(--shut),
+    visibility 0s;
+}
+
+.panel > div {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: var(--pad);
+}
+
+.panel p {
+  max-width: 38em;
+}
+
+.panel p + p {
+  margin-top: 0.85em;
+}
+
+.panel p:first-child {
+  padding-top: 0.4rem;
+}
+
+.panel p:last-of-type {
+  padding-bottom: 2.75rem;
 }
 
 @media (min-width: 60rem) {
   .services {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 
-  .head {
-    padding-bottom: 0;
+  .stage,
+  .stage[data-open='true'] {
+    height: calc(100svh - var(--dock));
+    min-height: 32rem;
   }
 
-  .text {
-    padding-bottom: 12svh;
+  .title {
+    padding-bottom: 4.5rem;
   }
 
-  .inline {
-    display: none;
+  .title h1 {
+    font-size: 6.5vw;
   }
 
-  .service {
-    min-height: 86svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 3rem clamp(2rem, 5vw, 6rem) 3rem var(--pad);
-  }
-
-  .service:first-of-type {
-    min-height: 70svh;
-  }
-
-  .service h3 {
-    padding: 0;
-    max-width: 17em;
-  }
-
-  .service p {
-    padding: 1.4rem 0 0;
-    max-width: 36em;
-  }
-
-  .floor {
-    position: sticky;
-    top: 0;
-    height: 100svh;
+  .list {
     display: grid;
-    place-items: center;
-    overflow: clip;
+    align-content: center;
+    min-height: max(calc(100svh - var(--dock)), 32rem);
   }
 
-  .plan {
-    width: min(100%, 100svh);
-    padding-top: calc(var(--bar) * 0.5);
+  .item:first-child {
+    border-top: 2px solid var(--a);
+  }
+
+  .item button {
+    padding-block: 1.6rem;
+  }
+
+  .panel p:last-of-type {
+    padding-bottom: 3.25rem;
   }
 }

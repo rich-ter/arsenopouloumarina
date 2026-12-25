@@ -1,0 +1,41 @@
+/* In the base layer, so a section can set its own size. */
+@layer base {
+  .cut {
+    position: relative;
+    font-family: var(--font-display), serif;
+    font-weight: 600;
+    font-size: var(--head);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .cut > span,
+  .cut::after {
+    display: block;
+    color: #fff;
+    mix-blend-mode: difference;
+    transition: translate 1.15s var(--ease);
+  }
+
+  .cut > span {
+    clip-path: inset(-15% 50% -25% -10%);
+  }
+
+  .cut::after {
+    content: attr(data-text);
+    content: attr(data-text) / '';
+    position: absolute;
+    inset: 0;
+    white-space: pre-line;
+    clip-path: inset(-15% -10% -25% 50%);
+  }
+
+  .cut[data-met='false'] > span {
+    translate: 0 -0.62em;
+  }
+
+  .cut[data-met='false']::after {
+    translate: 0 0.62em;
+  }
+}

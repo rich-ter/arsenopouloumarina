@@ -1,0 +1,86 @@
+.door {
+  --u: min(100vw, 40rem);
+  display: grid;
+  place-items: center;
+  min-height: clamp(17rem, 74vw, 26rem);
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  font-size: clamp(2.75rem, 11.6vw, 4.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.door:focus-visible {
+  outline-offset: -8px;
+  outline-color: #fff;
+}
+
+.door :global(.shape) {
+  left: 50%;
+  top: 50%;
+  transition:
+    translate 0.9s var(--ease),
+    rotate 0.9s var(--ease),
+    scale 0.9s var(--ease);
+}
+
+.one,
+.two {
+  width: calc(var(--u) * 0.38);
+  height: calc(var(--u) * 0.38);
+  margin: calc(var(--u) * -0.19);
+}
+
+.one {
+  translate: -62% -26%;
+}
+
+.two {
+  translate: 62% 26%;
+}
+
+.big {
+  width: calc(var(--u) * 0.58);
+  height: calc(var(--u) * 0.58);
+  margin: calc(var(--u) * -0.29);
+  border-radius: 50%;
+}
+
+.small {
+  width: calc(var(--u) * 0.26);
+  height: calc(var(--u) * 0.26);
+  margin: calc(var(--u) * -0.13);
+  border-radius: 50%;
+  translate: 78% -46%;
+}
+
+@media (hover: hover) {
+  .door:hover .one {
+    translate: -34% 0;
+  }
+
+  .door:hover .two {
+    translate: 34% 0;
+  }
+
+  .door:hover .big {
+    scale: 1.14;
+  }
+
+  .door:hover .small {
+    translate: -78% 46%;
+  }
+}
+
+@media (min-width: 60rem) {
+  .doors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .door {
+    min-height: 36vw;
+    font-size: 5.4vw;
+  }
+}

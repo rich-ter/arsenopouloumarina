@@ -1,18 +1,22 @@
 import localFont from 'next/font/local';
 import { meta } from '@/content/site';
+import Contact from '@/components/Contact';
+import Curtain from '@/components/Curtain';
+import Dock from '@/components/Dock';
+import Footer from '@/components/Footer';
 import './globals.css';
 
-// One typeface in two cuts: plain for reading, flared (as if chiselled) for headings.
+const display = localFont({
+  src: '../fonts/noto-serif-display.woff2',
+  weight: '600',
+  variable: '--font-display',
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
+});
 const text = localFont({
-  src: '../fonts/commissioner-text.woff2',
+  src: '../fonts/sofia-sans.woff2',
   weight: '400 600',
   variable: '--font-text',
-  display: 'swap',
-});
-const display = localFont({
-  src: '../fonts/commissioner-display.woff2',
-  weight: '250 500',
-  variable: '--font-display',
   display: 'swap',
 });
 
@@ -22,26 +26,26 @@ const origin = VERCEL_ENV === 'preview' && VERCEL_BRANCH_URL ? `https://${VERCEL
 
 export const metadata = {
   metadataBase: new URL(origin),
-  title: meta.title,
+  title: { default: meta.title, template: `%s | ${meta.title}` },
   description: meta.description,
-  alternates: { canonical: meta.url },
-  openGraph: {
-    type: 'website',
-    locale: 'el_GR',
-    url: meta.url,
-    title: meta.title,
-    description: meta.description,
-  },
+  openGraph: { type: 'website', locale: 'el_GR', siteName: meta.title },
 };
 
-export const viewport = {
-  themeColor: '#4b4642',
-};
+export const viewport = { viewportFit: 'cover' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="el" className={`${text.variable} ${display.variable}`}>
-      <body>{children}</body>
+    <html lang="el" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable}`}>
+      <body>
+        <a className="skip" href="#main">
+          Μετάβαση στο περιεχόμενο
+        </a>
+        <Dock />
+        {children}
+        <Contact />
+        <Footer />
+        <Curtain />
+      </body>
     </html>
   );
 }

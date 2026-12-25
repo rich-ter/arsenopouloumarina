@@ -1,45 +1,143 @@
-.bio {
-  background: var(--wall-shade);
+.hero {
+  --photo: min(78vw, calc((100svh - var(--dock) - 13.5rem) * 0.72));
+  --leaf: 53vw;
+  padding-bottom: 3.5rem;
 }
 
-.portrait img {
+.kicker {
+  max-width: 17em;
+  margin: 1rem auto 0.6rem;
+  padding-inline: var(--pad);
+}
+
+/* The two halves of the picture slide along the line until they meet. */
+.photo {
+  position: relative;
+  width: var(--photo);
+  min-width: 13rem;
+  margin: 1.5rem auto 0;
+}
+
+.photo img {
   width: 100%;
+  clip-path: inset(0 50% 0 0);
+  animation: slide 1.5s 0.1s var(--shut) backwards;
+  --from: -13%;
 }
 
-.text {
-  padding: 3rem var(--pad) var(--gap);
+.photo img + img {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+  --from: 13%;
 }
 
-.story {
+@keyframes slide {
+  from {
+    translate: 0 var(--from);
+  }
+}
+
+/* Four leaves around the picture, turning like a flower that opens. Each one changes colour as it crosses the line. */
+.leaf {
+  left: 50%;
+  bottom: calc(3.5rem + var(--photo) * 0.75);
+  width: var(--leaf);
+  height: var(--leaf);
+  background: none;
+  fill: #fff;
+  transform-origin: 0 100%;
+  rotate: var(--from);
+  animation: bloom 64s linear infinite;
+}
+
+@keyframes bloom {
+  from {
+    rotate: var(--from);
+  }
+  to {
+    rotate: calc(var(--from) + 360deg);
+  }
+}
+
+.tiles {
   display: grid;
-  gap: 1.35rem;
-  margin-top: 2.25rem;
+}
+
+.tiles > div {
+  display: grid;
+  align-content: center;
+  padding: 3.5rem var(--pad) 3.75rem;
+  background: var(--b);
+  color: var(--a);
+}
+
+.tiles > div:nth-child(odd) {
+  background: var(--a);
+  color: var(--b);
+}
+
+.tiles > img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 62%;
 }
 
 @media (min-width: 60rem) {
-  .bio {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .hero {
+    --photo: max(18rem, min(38vw, calc((100svh - var(--dock) - 15.5rem) * 0.755)));
+    --leaf: min(35vw, 42rem);
+    padding-bottom: 5rem;
   }
 
-  .portrait {
-    position: sticky;
-    top: 0;
-    height: 100svh;
+  .kicker {
+    max-width: none;
+    margin-block: 0.5rem 0.25rem;
   }
 
-  .portrait img {
+  .name {
+    font-size: min(8.6vw, 10rem);
+  }
+
+  .name br {
+    display: none;
+  }
+
+  .name::after {
+    white-space: normal;
+  }
+
+  .photo {
+    margin-top: 2.25rem;
+  }
+
+  .leaf {
+    bottom: calc(5rem + var(--photo) * 0.75);
+  }
+
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tiles > div {
+    padding-block: 5.5rem;
+  }
+
+  .tiles > div:nth-child(n) {
+    background: var(--b);
+    color: var(--a);
+  }
+
+  .tiles > div:nth-child(4n + 1),
+  .tiles > div:nth-child(4n) {
+    background: var(--a);
+    color: var(--b);
+  }
+
+  .tiles > img {
     height: 100%;
-    object-fit: cover;
-    object-position: 45% 30%;
-  }
-
-  .text {
-    padding: var(--gap) var(--pad) var(--gap) clamp(2.5rem, 7vw, 8rem);
-  }
-
-  .story {
-    margin-top: 3rem;
-    max-width: 37em;
+    min-height: 34rem;
+    aspect-ratio: auto;
   }
 }

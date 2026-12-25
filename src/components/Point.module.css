@@ -1,0 +1,26 @@
+.point {
+  max-width: 35em;
+}
+
+.point strong {
+  display: block;
+  margin-bottom: 0.32em;
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  font-size: var(--open);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.point ul {
+  margin-top: 1rem;
+  border-top: 2px solid currentColor;
+}
+
+.point li {
+  padding-block: 0.7rem;
+  border-bottom: 2px solid currentColor;
+  font-weight: 600;
+  line-height: 1.3;
+}

@@ -1,124 +1,148 @@
-.why {
-  overflow: clip;
+/* A board of opposite squares. The circle keeps rolling over it and turns every number it touches. */
+.board {
+  --cell: 50vw;
 }
 
-.body > * {
-  grid-column: 1 / -1;
-}
-
-.photo {
-  width: calc(100% + 2 * var(--pad));
-  max-width: none;
-  margin-inline: calc(var(--pad) * -1);
-}
-
-.text {
+.head {
   display: grid;
-  gap: 1.35rem;
-  padding-block: 3rem 1rem;
+  place-items: center;
+  height: calc(var(--cell) * 0.86);
 }
 
-.text h2 {
-  margin-bottom: 0.75rem;
+.board dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  min-height: var(--cell);
+  padding: 0.6rem 0.75rem 1rem 1.125rem;
+  background: var(--a);
+}
+
+/* The right half is flipped by the field itself, so both cells of the first row start out the same. */
+.cell:nth-child(-n + 2) {
+  background: var(--b);
+}
+
+.cell dt {
+  max-width: 13em;
+  font-size: clamp(1rem, 0.94rem + 0.35vw, 1.3125rem);
+  line-height: 1.24;
+  text-wrap: balance;
+}
+
+.cell dd {
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  font-size: calc(var(--cell) * 0.43);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-feature-settings: 'tnum';
+}
+
+.roller {
+  --d: calc(var(--cell) * 1.16);
+  left: 50%;
+  top: 50%;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2);
+  border-radius: 50%;
+  translate: calc(cos(var(--t)) * var(--cell) * 0.52) calc(sin(var(--t)) * var(--cell) * 0.9);
+  animation: turn 24s linear infinite;
+}
+
+.pair {
+  background: var(--b);
+}
+
+.pair img {
+  width: 100%;
+  aspect-ratio: 1.12;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+
+.points {
+  display: grid;
+  gap: 2.75rem;
+  padding: 3.75rem var(--pad) 4.5rem;
 }
 
 .closing {
-  margin-top: 1.25rem;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 300;
-  font-size: var(--step-2);
-  line-height: 1.18;
-  text-wrap: balance;
-}
-
-/* The numbers keep the title's rhythm: one digit to a column (a tabular digit is 0.678em wide). */
-.figures {
-  --c: calc((100vw - 2 * var(--pad)) / 9);
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  row-gap: 2.75rem;
-  padding-block: 3.5rem var(--gap);
-}
-
-.figure {
   display: grid;
-  grid-template-columns: subgrid;
-  align-content: start;
+  place-items: center;
+  min-height: clamp(26rem, 112vw, 48rem);
+  padding: 5rem var(--pad);
 }
 
-.figure dt {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  line-height: 1.35;
-  text-wrap: balance;
+.closing p {
+  max-width: 15em;
+  font-size: clamp(2.25rem, 1.3rem + 4.3vw, 5.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-align: center;
 }
 
-.figure dd {
-  grid-column: 1 / -1;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 300;
-  font-size: calc(var(--c) * 1.5);
-  font-feature-settings: 'tnum';
-  letter-spacing: calc(var(--c) - 0.678em);
-  line-height: 1.1;
-  margin-left: -0.035em;
-  white-space: nowrap;
-}
-
-.figure:nth-child(odd) {
-  grid-column: 1 / 5;
-}
-
-.figure:nth-child(even) {
-  grid-column: 6 / -1;
+.sun {
+  --d: min(88vw, 40rem);
+  left: 50%;
+  top: 50%;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2);
+  border-radius: 50%;
+  translate: calc(cos(var(--t)) * 46vw) calc(sin(var(--t)) * 12%);
+  animation: turn 26s linear infinite;
 }
 
 @media (min-width: 60rem) {
-  .body {
-    align-items: start;
+  .board {
+    --cell: 25vw;
   }
 
-  .photo {
-    grid-column: 1 / 7;
-    width: calc(100% + var(--pad));
-    margin-inline: calc(var(--pad) * -1) 0;
+  .head {
+    height: calc(var(--cell) * 0.92);
+  }
+
+  .board dl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cell {
+    padding: 1rem 1.25rem 1.75rem 1.75rem;
+  }
+
+  .cell:nth-child(2) {
+    background: var(--a);
+  }
+
+  .cell:nth-child(4) {
+    background: var(--b);
+  }
+
+  .roller {
+    top: 58%;
+    translate: calc(cos(var(--t)) * var(--cell) * 1.5) calc(sin(var(--t)) * var(--cell) * 0.42);
+    animation-duration: 30s;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pair img {
     height: 100%;
-    object-fit: cover;
-    object-position: 50% 30%;
+    aspect-ratio: auto;
   }
 
-  .text {
-    grid-column: 8 / -1;
-    padding-block: calc(var(--gap) * 0.8);
-  }
-
-  .text p:not(.closing) {
-    max-width: 37em;
-  }
-
-  /* 2 + 1 + 2 + 1 + 4 + 1 + 2 + 1 = 14 */
-  .figures {
-    --c: calc((100vw - 2 * var(--pad)) / 14);
-    grid-template-columns: repeat(14, minmax(0, 1fr));
-    padding-block: clamp(3.5rem, 6vw, 6rem) var(--gap);
-  }
-
-  .figure dd {
-    font-size: calc(var(--c) * 1.5);
-  }
-
-  .figure:nth-child(1) {
-    grid-column: 1 / 3;
-  }
-
-  .figure:nth-child(2) {
-    grid-column: 4 / 6;
-  }
-
-  .figure:nth-child(3) {
-    grid-column: 7 / 11;
-  }
-
-  .figure:nth-child(4) {
-    grid-column: 12 / 15;
+  .points {
+    gap: 3.25rem;
+    padding: 6.5rem var(--pad) 7rem;
   }
 }

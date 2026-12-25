@@ -1,68 +1,81 @@
-.training {
-  row-gap: 2rem;
-  padding-block: var(--gap);
-}
-
-.training > * {
-  grid-column: 1 / -1;
-}
-
-.photo {
-  width: calc(100% + 2 * var(--pad));
-  max-width: none;
-  margin-inline: calc(var(--pad) * -1);
-}
-
-.story,
-.programmes {
+.band {
+  --d: min(74vw, 32rem);
   display: grid;
-  gap: 1.35rem;
-  align-content: start;
+  align-items: center;
+  min-height: clamp(22rem, 106vw, 46rem);
 }
 
-.programmes ul {
-  border-top: 1px solid rgb(47 42 40 / 0.28);
+/* A square that turns, and a smaller one inside it that turns the other way. */
+.square,
+.inner {
+  left: 50%;
+  top: 50%;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2);
+  animation: spin 48s linear infinite;
 }
 
-.programmes li {
-  padding-block: 0.95rem;
-  border-bottom: 1px solid rgb(47 42 40 / 0.28);
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 350;
-  font-size: var(--step-1);
-  line-height: 1.25;
+.inner {
+  --d: min(46vw, 20rem);
+  animation-direction: reverse;
+  animation-duration: 36s;
+}
+
+@keyframes spin {
+  from {
+    rotate: 14deg;
+  }
+  to {
+    rotate: 374deg;
+  }
+}
+
+.pair {
+  background: var(--a);
+  color: var(--b);
+}
+
+.pair img {
+  width: 100%;
+}
+
+.statement {
+  padding: 3.25rem var(--pad) 3.5rem;
+  font-size: clamp(1.6875rem, 1.3rem + 1.75vw, 3.25rem);
+}
+
+.points {
+  display: grid;
+  gap: 2.75rem;
+  padding: 3.75rem var(--pad) 4.5rem;
 }
 
 @media (min-width: 60rem) {
-  .training {
-    row-gap: clamp(3rem, 5vw, 5rem);
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
   }
 
-  .lead {
-    grid-column: 1 / 6;
-    margin-top: -0.35em;
+  .pair img {
+    height: 100%;
+    min-height: 40vw;
+    object-fit: cover;
+    object-position: 32% 50%;
   }
 
-  .photo {
-    grid-column: 7 / -1;
-    width: calc(100% + var(--pad));
-    margin-inline: 0;
+  .statement {
+    padding: 5rem var(--pad);
   }
 
-  .story {
-    grid-row: 3;
-    grid-column: 1 / 7;
-    max-width: 37em;
+  .points {
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem 0;
+    padding: 7rem 0 8rem;
   }
 
-  .programmes {
-    grid-column: 8 / -1;
-    grid-row: 3 / span 2;
-  }
-
-  .closing {
-    grid-column: 1 / 7;
-    max-width: 37em;
-    margin-top: calc(1.35rem - clamp(3rem, 5vw, 5rem));
+  .points > * {
+    padding-inline: var(--pad);
   }
 }

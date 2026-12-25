@@ -1,202 +1,182 @@
-/* The title is set the way Athenian decrees were carved (stoichedon): one letter to a cell, aligned in both directions.
-   --c is one cell. On phones the wall runs above the photo; on wide screens it runs to the right of it. */
 .hero {
-  --c: calc((100vw - 2 * var(--pad)) / 14);
+  --H: max(calc(100svh - var(--dock)), 29rem);
+  --fs: min(13.1vw, calc(var(--H) * 0.088));
+  --reach-x: 33vw;
+  --reach-y: 4vh;
+}
+
+/* The line swings, overshoots, and settles dead centre. */
+.line {
+  animation: settle 3.2s both;
+}
+
+@keyframes settle {
+  0% {
+    transform: translateX(-39vw);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.35, 1);
+  }
+  26% {
+    transform: translateX(22vw);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1);
+  }
+  48% {
+    transform: translateX(-11.5vw);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1);
+  }
+  67% {
+    transform: translateX(5.5vw);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1);
+  }
+  83% {
+    transform: translateX(-2vw);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* A circle and a square trade places behind her, each turning into its opposite at the line. */
+.circle,
+.square {
+  left: 50%;
+  top: calc(var(--H) * 0.6);
+  translate: calc(cos(var(--t)) * var(--reach-x)) calc(sin(var(--t)) * var(--reach-y));
+}
+
+.circle {
+  --t: 180deg;
+  --d: min(76vw, calc(var(--H) * 0.56));
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2);
+  border-radius: 50%;
+  animation: trade-a 28s linear infinite;
+}
+
+.square {
+  --d: min(58vw, calc(var(--H) * 0.44));
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2);
+  rotate: 12deg;
+  animation:
+    trade-b 28s linear infinite,
+    spin 70s linear infinite;
+}
+
+@keyframes trade-a {
+  from {
+    --t: 180deg;
+  }
+  to {
+    --t: 540deg;
+  }
+}
+
+@keyframes trade-b {
+  from {
+    --t: 0deg;
+  }
+  to {
+    --t: 360deg;
+  }
+}
+
+@keyframes spin {
+  from {
+    rotate: 12deg;
+  }
+  to {
+    rotate: 372deg;
+  }
+}
+
+.screen {
   position: relative;
-  overflow: clip;
+  height: var(--H);
 }
 
 .title {
-  position: relative;
-  z-index: 1;
-  padding: calc(var(--bar) + 1.1rem) var(--pad) 0;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 400;
-  font-size: calc(var(--c) * 1.12);
-  line-height: 1.24;
+  margin-top: 0.12em;
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  font-size: var(--fs);
+  line-height: 0.97;
+  letter-spacing: -0.02em;
+  text-align: center;
 }
 
-.row {
-  display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
-  justify-items: center;
+.title span {
+  display: block;
 }
 
-/* Two sides arrive out of line, settle into the same columns, and only then does the centre appear between them. */
-.row:first-child {
-  animation: arrive 1.5s var(--settle) both;
-  --offset: -2;
-}
-
-.row:last-child {
-  animation: arrive 1.5s var(--settle) both;
-  --offset: 2;
-}
-
-.row:nth-child(2) > span {
-  animation: appear 0.9s calc(0.85s + var(--from-centre) * 0.09s) both;
-}
-
-@keyframes arrive {
-  from {
-    transform: translateX(calc(var(--c) * var(--offset)));
-    opacity: 0;
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-
-.photo {
-  width: 100%;
-  height: auto;
-  margin-top: calc(var(--c) * -1.5);
-  mask-image: linear-gradient(transparent, #000 10.5%);
-}
-
-.details {
-  display: grid;
-  gap: 1.5rem;
-  padding: 1.75rem var(--pad) 2.5rem;
-  background: var(--birch);
-  color: var(--ink);
-}
-
-.name {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 300;
-  font-size: clamp(1.875rem, 8.2vw, 3.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.012em;
+/* Her face, not the photo, is what sits on the line. */
+.marina {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  height: min(calc(var(--H) - 3.4rem - var(--fs) * 2.85), 97vw);
+  max-width: none;
+  transform: translateX(-59.5%);
 }
 
 .credentials {
-  order: 1;
   display: grid;
-  gap: 0.85rem;
-  line-height: 1.42;
+  gap: 2.75rem;
+  padding: 4rem var(--pad) 4.5rem;
 }
 
-.action {
-  order: 2;
-  display: grid;
-  place-items: center;
-  min-height: 3.5rem;
-  padding-inline: 1.5rem;
-  background: var(--pome);
-  color: #fff;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color 0.2s;
+.credentials li {
+  max-width: 19em;
+  margin-inline: auto;
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  font-size: var(--open);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.action:hover {
-  background: var(--pome-deep);
-}
-
-@media (min-aspect-ratio: 5/4) {
+@media (min-width: 48rem) {
   .hero {
-    --h: max(100svh, 35rem);
-    --photo: calc(var(--h) * 0.6653);
-    --left: calc(var(--photo) + 1.2vw);
-    --c: calc((100vw - var(--left) - var(--pad)) / 14);
-    display: grid;
-    grid-template-columns: var(--left) minmax(0, 1fr);
-    grid-template-rows: minmax(calc(var(--bar) + 1rem), 1.15fr) auto auto minmax(2rem, 1fr);
-    min-height: var(--h);
-    padding-right: var(--pad);
-    background-size: calc(var(--h) * 1.43) auto;
+    --fs: min(8.4vw, calc(var(--H) * 0.158));
+    --reach-x: min(30vw, 34rem);
+    --reach-y: 3vh;
   }
 
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(95deg, transparent 38%, rgb(38 33 30 / 0.34));
-    pointer-events: none;
+  .circle {
+    --d: calc(var(--H) * 0.6);
   }
 
-  .photo {
-    grid-area: 1 / 1 / -1 / 2;
-    align-self: end;
-    width: var(--photo);
-    height: var(--h);
-    margin: 0;
-    object-fit: cover;
-    mask-image: linear-gradient(90deg, #000 92.8%, transparent), linear-gradient(transparent, #000 9%);
-    mask-composite: intersect;
+  .square {
+    --d: calc(var(--H) * 0.47);
   }
 
   .title {
-    grid-area: 2 / 2;
-    padding: 0;
-    line-height: 1.3;
+    margin-top: 0;
   }
 
-  .details {
-    grid-area: 3 / 2;
-    z-index: 1;
-    grid-template-columns: repeat(14, minmax(0, 1fr));
-    gap: 0;
-    align-items: center;
-    padding: calc(var(--c) * 0.85) calc(var(--c) * 0.12) 0;
-    background: none;
-    color: inherit;
+  .title span {
+    display: inline;
   }
 
-  .name {
-    grid-column: 1 / 11;
-    font-size: clamp(1.25rem, calc(var(--c) * 0.62), 3.5rem);
+  .title span:last-child {
+    display: block;
   }
 
-  .action {
-    order: 0;
-    grid-column: 11 / -1;
-    padding-inline: 0.5rem;
-  }
-
-  /* 4 + 1 + 4 + 1 + 4 = 14 */
-  .credentials {
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    gap: 0;
-    padding-top: calc(var(--c) * 0.7);
-    font-size: clamp(0.9375rem, calc(var(--c) * 0.3), 1.375rem);
-  }
-
-  .credentials li:nth-child(1) {
-    grid-column: 1 / 5;
-  }
-
-  .credentials li:nth-child(2) {
-    grid-column: 6 / 10;
-  }
-
-  .credentials li:nth-child(3) {
-    grid-column: 11 / -1;
+  .marina {
+    height: calc(var(--H) - 3.2rem - var(--fs) * 1.86);
   }
 }
 
-/* Small landscape windows: the three columns would be too narrow to read. */
-@media (min-aspect-ratio: 5/4) and (max-width: 73rem) {
-  .name {
-    grid-column: 1 / 10;
-  }
-
-  .action {
-    grid-column: 10 / -1;
-  }
-
+@media (min-width: 60rem) {
   .credentials {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-  }
-
-  .credentials li:nth-child(n) {
-    grid-column: 1;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 4.5vw, 5rem);
+    padding-block: 6rem 6.5rem;
   }
 }

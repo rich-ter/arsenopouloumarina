@@ -1,65 +1,72 @@
-.frame {
-  overflow: clip;
+.band {
+  --d: min(82vw, 34rem);
+  display: grid;
+  align-items: center;
+  min-height: clamp(20rem, 92vw, 44rem);
 }
 
-.frame img {
+/* Two half circles slide along the line; now and then they make a whole. */
+.left,
+.right {
+  top: calc(50% - var(--d) / 2);
+  width: calc(var(--d) / 2);
+  height: var(--d);
+  animation: turn 16s linear infinite;
+}
+
+.left {
+  right: 50%;
+  border-radius: 100vmax 0 0 100vmax;
+  translate: 0 calc(sin(var(--t)) * var(--d) * 0.42);
+}
+
+.right {
+  left: 50%;
+  border-radius: 0 100vmax 100vmax 0;
+  translate: 0 calc(sin(var(--t)) * var(--d) * -0.42);
+}
+
+.pair {
+  background: var(--a);
+  color: var(--b);
+}
+
+.pair img {
   width: 100%;
 }
 
-.body {
-  row-gap: 1.75rem;
-  padding-block: clamp(3rem, 6vw, 6rem) var(--gap);
+.statement {
+  padding: 3.25rem var(--pad) 3.75rem;
 }
 
-.body > * {
-  grid-column: 1 / -1;
-}
-
-.text {
+.points {
   display: grid;
-  gap: 1.75rem;
+  gap: 2.75rem;
+  padding: 3.75rem var(--pad) 4.5rem;
 }
 
 @media (min-width: 60rem) {
-  .frame {
-    height: min(88svh, 52vw);
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
   }
 
-  .frame img {
-    height: 118%;
+  .pair img {
+    height: 100%;
+    min-height: 40vw;
     object-fit: cover;
-    object-position: 50% 30%;
+    object-position: 62% 50%;
   }
 
-  .body h2 {
-    grid-column: 1 / 7;
-    align-self: start;
-    position: sticky;
-    top: calc(var(--bar) + 2.5rem);
+  .statement {
+    padding: 5rem var(--pad);
+    font-size: clamp(2.25rem, 1.05rem + 2.35vw, 3.75rem);
   }
 
-  .text {
-    grid-column: 8 / -1;
-    padding-top: 0.6rem;
-  }
-
-  .text p:last-child {
-    max-width: 38em;
-  }
-}
-
-/* The photo drifts a little inside its frame, where the browser can tie that to scrolling by itself. */
-@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .frame img {
-      animation: drift linear both;
-      animation-timeline: view();
-    }
-  }
-}
-
-@keyframes drift {
-  to {
-    transform: translateY(-15%);
+  .points {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(2rem, 4.5vw, 5rem);
+    padding-block: 7rem 8rem;
   }
 }
