@@ -1,29 +1,43 @@
-import { contact, hero, meta, pages, services, training } from '@/content/site';
+import { languages, versions } from '@/content';
+import { profiles, reach, url } from '@/content/shared';
 import office from '@/images/grafeio-diamesolavisis-larisa.jpg';
 import marina from '@/images/marina-arsenopoulou-diamesolavitria-larisa.jpg';
 import portrait from '@/images/marina-arsenopoulou-dikigoros-larisa.jpg';
 import board from '@/images/marina-arsenopoulou-mediation.jpg';
 import library from '@/images/grafeio-diamesolavisis-larisa-vivliothiki.jpg';
 
-const { home, services: servicesPage, practitioner } = pages;
-const { latinName, profiles, siteName, url } = meta;
-const larisa = { '@type': 'City', name: 'Λάρισα' };
-
-export const address = ({ href }) => (href === home.href ? url : url + href);
+export const full = (href) => (href === '/' ? url : url + href);
 
 // The photos of each page, the main one first. For the sitemap and the structured data.
-export const photos = (page) =>
-  ({
-    [home.href]: [marina, board],
-    [servicesPage.href]: [library, board],
-    [practitioner.href]: [portrait, board, office],
-  })[page.href].map(({ src }) => url + src);
+const shown = { home: [marina, board], services: [library, board], practitioner: [portrait, board, office] };
+export const photos = (key) => shown[key].map(({ src }) => url + src);
 
-export const metadataFor = (page) => ({
-  title: page.title,
-  description: page.description,
-  alternates: { canonical: address(page) },
+// The share image is served by the deployment itself, so a preview link shows its card too.
+const { VERCEL_ENV, VERCEL_BRANCH_URL } = process.env;
+const origin = VERCEL_ENV === 'preview' && VERCEL_BRANCH_URL ? `https://${VERCEL_BRANCH_URL}` : url;
+
+export const layoutMetadata = ({ lang, locale, pages, siteName }) => ({
+  metadataBase: new URL(origin),
+  title: pages.home.title,
+  description: pages.home.description,
+  openGraph: {
+    type: 'website',
+    locale,
+    alternateLocale: languages.filter((other) => other.lang !== lang).map((other) => other.locale),
+    siteName,
+  },
 });
+
+// Each page names its counterpart in the other language, so Google shows people the one they read. Greek is the default.
+export const metadataFor = ({ pages }, key) => {
+  const { title, description, href } = pages[key];
+  const links = Object.fromEntries(versions(key).map((v) => [v.lang, full(v.href)]));
+  return {
+    title,
+    description,
+    alternates: { canonical: full(href), languages: { ...links, 'x-default': links.el } },
+  };
+};
 
 const ref = (name) => ({ '@id': `${url}/#${name}` });
 const credential = (name, organization) => ({
@@ -33,9 +47,10 @@ const credential = (name, organization) => ({
 });
 
 // The same facts as on the page, in the form search engines read (schema.org).
-export const schemaFor = (page) => {
-  const own = address(page);
-  const isProfile = page === practitioner;
+export const schemaFor = ({ lang, siteName, pages, hero, services, training, schema }, key) => {
+  const { title, description, href, label } = pages[key];
+  const isProfile = key === 'practitioner';
+  const city = { '@type': 'City', name: schema.city };
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -44,87 +59,84 @@ export const schemaFor = (page) => {
         ...ref('website'),
         url,
         name: hero.name,
-        alternateName: [siteName, hero.title, latinName],
-        inLanguage: 'el',
+        alternateName: [siteName, hero.title, schema.otherName],
+        inLanguage: languages.map((language) => language.lang),
         publisher: ref('office'),
       },
       {
         '@type': isProfile ? 'ProfilePage' : 'WebPage',
-        '@id': `${own}#webpage`,
-        url: own,
-        name: page.title,
-        description: page.description,
-        inLanguage: 'el',
+        '@id': `${full(href)}#webpage`,
+        url: full(href),
+        name: title,
+        description,
+        inLanguage: lang,
         isPartOf: ref('website'),
-        primaryImageOfPage: { '@type': 'ImageObject', url: photos(page)[0] },
+        primaryImageOfPage: { '@type': 'ImageObject', url: photos(key)[0] },
         ...(isProfile ? { mainEntity: ref('marina') } : { about: [ref('office'), ref('marina')] }),
       },
-      ...(page === home
+      ...(key === 'home'
         ? []
         : [
             {
               '@type': 'BreadcrumbList',
-              itemListElement: [home, page].map((step, i) => ({
+              itemListElement: [pages.home, { label, href }].map((step, i) => ({
                 '@type': 'ListItem',
                 position: i + 1,
                 name: step.label,
-                item: address(step),
+                item: full(step.href),
               })),
             },
           ]),
       {
         '@type': 'LegalService',
         ...ref('office'),
-        url,
+        url: full(pages.home.href),
         name: `${hero.name} – ${hero.title}`,
-        alternateName: [hero.name, latinName],
+        alternateName: [hero.name, schema.otherName],
         description: `${hero.role}. ${services.intro}.`,
         image: [marina, office, library].map(({ src }) => url + src),
-        telephone: contact.phones.map(({ href }) => href.replace('tel:', '')),
-        email: contact.email,
-        hasMap: contact.mapHref,
+        telephone: reach.phones.map((phone) => phone.href.replace('tel:', '')),
+        email: reach.email,
+        hasMap: reach.mapHref,
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Ίωνος Δραγούμη 6',
-          addressLocality: 'Λάρισα',
-          postalCode: '41222',
+          streetAddress: schema.street,
+          addressLocality: schema.city,
+          postalCode: reach.postalCode,
           addressCountry: 'GR',
         },
-        areaServed: larisa,
+        areaServed: city,
         founder: ref('marina'),
-        makesOffer: [...services.items, training].map(({ title }, i, all) => ({
+        makesOffer: [...services.items, training].map((area, i, all) => ({
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: title,
-            areaServed: larisa,
-            url: `${address(servicesPage)}#${i === all.length - 1 ? 'mediationtraining' : `service-${i + 1}`}`,
+            name: area.title,
+            areaServed: city,
+            url: `${full(pages.services.href)}#${i === all.length - 1 ? 'mediationtraining' : `service-${i + 1}`}`,
           },
         })),
       },
       {
         '@type': 'Person',
         ...ref('marina'),
-        url: address(practitioner),
+        url: full(pages.practitioner.href),
         name: hero.name,
-        alternateName: latinName,
-        jobTitle: ['Διαμεσολαβήτρια', 'Δικηγόρος', 'Εκπαιδεύτρια Διαμεσολαβητών'],
+        alternateName: schema.otherName,
+        jobTitle: schema.jobTitle,
         description: `${hero.credentials.join('. ')}.`,
         image: url + portrait.src,
         sameAs: profiles,
         worksFor: ref('office'),
-        workLocation: { '@type': 'Place', name: 'Λάρισα' },
-        memberOf: { '@type': 'Organization', name: 'Δικηγορικός Σύλλογος Λάρισας' },
-        alumniOf: ['Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης', 'Katholieke Universiteit Leuven'].map((name) => ({
-          '@type': 'CollegeOrUniversity',
-          name,
-        })),
+        workLocation: { '@type': 'Place', name: schema.city },
+        memberOf: { '@type': 'Organization', name: schema.barAssociation },
+        alumniOf: schema.universities.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
         hasCredential: [
-          credential('Διαπιστευμένη Διαμεσολαβήτρια', 'Υπουργείο Δικαιοσύνης'),
+          credential(schema.greekAccreditation.name, schema.greekAccreditation.by),
           credential('CEDR Accredited Mediator', 'Centre for Effective Dispute Resolution (CEDR)'),
           credential('ADRg Accredited Workplace Mediator', 'ADR Group'),
         ],
-        knowsAbout: [...services.items, training].map(({ title }) => title),
+        knowsAbout: [...services.items, training].map((area) => area.title),
       },
     ],
   };

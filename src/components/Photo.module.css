@@ -1,30 +1,5 @@
-.photo {
-  position: relative;
-  overflow: hidden;
-}
-
 .photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.6s var(--ease);
-}
-
-.photo::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  background: var(--cover, #fff);
-  transform: scaleY(0);
-  transform-origin: 50% 100%;
-  transition: transform 1.1s var(--slow);
-}
-
-.photo[data-shown='false'] img {
-  transform: scale(1.12);
-}
-
-.photo[data-shown='false']::after {
-  transform: none;
-  transition: none;
 }

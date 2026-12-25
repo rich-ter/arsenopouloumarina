@@ -2,7 +2,6 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { office } from '@/content/site';
 import books from '@/images/grafeio-diamesolavisis-larisa-nomika-vivlia.jpg';
 import meeting from '@/images/grafeio-diamesolavisis-larisa-synantiseis.jpg';
 import reception from '@/images/grafeio-diamesolavisis-larisa-ypodochi.jpg';
@@ -20,11 +19,11 @@ const photos = [
   { src: library, focus: '40%' },
   { src: shelves, focus: '40%' },
   { src: waiting, focus: '0%' },
-].map(({ src, focus }, i) => ({ src, alt: office.photos[i], style: { objectPosition: focus } }));
+].map(({ src, focus }) => ({ src, style: { objectPosition: focus } }));
 
 // One large photo at a time, with all six next to it. On a phone the large photos are a strip to swipe; on a wide screen
 // they lie on top of each other and fade.
-export default function Office() {
+export default function Office({ office, labels }) {
   const stage = useRef(null);
   const [at, setAt] = useState(0);
 
@@ -39,33 +38,40 @@ export default function Office() {
   return (
     <section id="office" className={s.office} style={{ '--at': at }} aria-labelledby="office-title">
       <p className={`kicker ${s.kicker}`}>{office.kicker}</p>
-      <h2 id="office-title">{office.title}</h2>
+      <h2 id="office-title" className="ink" data-reveal="">
+        {office.title}
+      </h2>
 
       <div className={s.gallery}>
         <ul ref={stage} className={s.stage} onScroll={swiped}>
           {photos.map((photo, i) => (
-            <li key={photo.alt} className={i === at ? s.on : undefined}>
-              <Image {...photo} alt={photo.alt} placeholder="blur" sizes="(min-width: 64rem) 80vw, 100vw" />
+            <li key={photo.src.src} className={i === at ? s.on : undefined}>
+              <Image {...photo} alt={office.photos[i]} placeholder="blur" sizes="(min-width: 64rem) 80vw, 100vw" />
             </li>
           ))}
         </ul>
 
         <div className={s.controls}>
-          <button type="button" aria-label="Προηγούμενη φωτογραφία" onClick={() => turn(-1)}>
+          <button type="button" aria-label={labels.previousPhoto} onClick={() => turn(-1)}>
             <Icon name="previous" />
           </button>
           <p aria-live="polite">
             {at + 1} / {photos.length}
           </p>
-          <button type="button" aria-label="Επόμενη φωτογραφία" onClick={() => turn(1)}>
+          <button type="button" aria-label={labels.nextPhoto} onClick={() => turn(1)}>
             <Icon name="next" />
           </button>
         </div>
 
         <ul className={s.thumbs}>
           {photos.map((photo, i) => (
-            <li key={photo.alt}>
-              <button type="button" aria-label={`Φωτογραφία ${i + 1}`} aria-current={i === at} onClick={() => show(i)}>
+            <li key={photo.src.src}>
+              <button
+                type="button"
+                aria-label={`${labels.photo} ${i + 1}`}
+                aria-current={i === at}
+                onClick={() => show(i)}
+              >
                 <Image {...photo} alt="" sizes="(min-width: 64rem) 14vw, 16vw" />
               </button>
             </li>

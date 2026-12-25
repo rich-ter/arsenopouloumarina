@@ -4,20 +4,16 @@ import Hero from '@/components/Hero';
 import Mediation from '@/components/Mediation';
 import StructuredData from '@/components/StructuredData';
 import WhyUs from '@/components/WhyUs';
-import { pages } from '@/content/site';
-import { metadataFor } from '@/lib/seo';
 
-export const metadata = metadataFor(pages.home);
-
-export default function Page() {
+export default function Home({ t }) {
   return (
     <main id="main">
-      <Hero />
-      <Figures />
-      <Expertise />
-      <Mediation />
-      <WhyUs />
-      <StructuredData page={pages.home} />
+      <Hero t={t} />
+      <Figures t={t} />
+      <Expertise t={t} />
+      <Mediation t={t} />
+      <WhyUs t={t} />
+      <StructuredData t={t} page="home" />
     </main>
   );
 }

@@ -1,25 +1,33 @@
-import { contact, hero } from '@/content/site';
+import { reach } from '@/content/shared';
 import marina from '@/images/marina-arsenopoulou-diamesolavitria-larisa.jpg';
 import Credentials from './Credentials';
 import Icon from './Icon';
 import Split from './Split';
 import s from './Hero.module.css';
 
-export default function Hero() {
-  const phone = contact.phones[0];
+export default function Hero({ t }) {
+  const { contact, hero } = t;
+  const phone = reach.phones[0];
   return (
     <Split
       id="home"
       className={s.hero}
-      photo={{ src: marina, alt: hero.imageAlt, focus: 'var(--face)', preload: true, fetchPriority: 'high' }}
+      photo={{
+        src: marina,
+        alt: hero.imageAlt,
+        focus: 'var(--face)',
+        placeholder: 'blur',
+        preload: true,
+        fetchPriority: 'high',
+      }}
     >
-      <h1>
+      <h1 className="ink">
         {hero.title}{' '}
         <span className={`under ${s.name}`}>
           {hero.name} <span>{hero.role}</span>
         </span>
       </h1>
-      <div className={`actions ${s.actions}`}>
+      <div className={`actions follow ${s.actions}`} style={{ '--wait': '0.6s' }}>
         <a className="button light" href="#contact">
           {contact.title}
         </a>
@@ -28,7 +36,7 @@ export default function Hero() {
           {phone.label}
         </a>
       </div>
-      <Credentials />
+      <Credentials t={t} />
     </Split>
   );
 }

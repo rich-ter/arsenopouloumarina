@@ -1,4 +1,5 @@
 .header {
+  view-transition-name: header;
   position: sticky;
   z-index: 20;
   top: 0;
@@ -14,7 +15,7 @@
 .name {
   margin-right: auto;
   font-family: var(--serif);
-  font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.625rem);
+  font-size: min(4.95vw, clamp(1.25rem, 1.15rem + 0.45vw, 1.625rem));
   letter-spacing: -0.005em;
   line-height: 1.2;
   text-decoration: none;
@@ -25,12 +26,45 @@
   display: none;
 }
 
+/* On a phone the bar offers the other language only; on a wide screen, and in the menu, both are there to choose from. */
+.languages {
+  display: flex;
+  flex: none;
+}
+
+.languages a {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.25rem;
+  border: 1px solid rgb(8 29 50 / 0.28);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.languages [aria-current] {
+  display: none;
+}
+
 .phone,
 .open {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 3rem;
+  width: 2.75rem;
   height: 3rem;
+}
+
+/* The smallest phones: the number is one tap away in the menu and in the opening text. */
+@media (max-width: 21.5rem) {
+  .phone {
+    display: none;
+  }
 }
 
 .phone span {
@@ -38,7 +72,7 @@
 }
 
 .open {
-  margin-right: -0.65rem;
+  margin-right: -0.5rem;
 }
 
 .panel {
@@ -92,8 +126,37 @@
   margin-block: 0.5rem 1.75rem;
 }
 
+/* The menu's lines are drawn one after the other, each with its name. */
 .panel li {
-  border-bottom: 1px solid rgb(255 255 255 / 0.16);
+  --wait: calc(80ms + var(--i) * 45ms);
+  position: relative;
+}
+
+.panel li::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: rgb(255 255 255 / 0.16);
+  transform-origin: 0 50%;
+  animation: draw 0.8s var(--slow) var(--wait) backwards;
+}
+
+.panel li a {
+  animation: enter 0.6s var(--ease) var(--wait) backwards;
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
 }
 
 .panel li a {
@@ -105,10 +168,32 @@
   text-decoration: none;
 }
 
+.foot {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: auto;
+}
+
 .reach {
   display: grid;
   gap: 0.35rem;
-  margin-top: auto;
+}
+
+.foot .languages {
+  gap: 0.625rem;
+}
+
+.foot .languages a {
+  flex: 1;
+  height: 3rem;
+  border-color: rgb(255 255 255 / 0.35);
+}
+
+.foot .languages [aria-current] {
+  display: grid;
+  border-color: #fff;
+  background: #fff;
+  color: var(--navy);
 }
 
 .reach a {
@@ -146,11 +231,40 @@
     transform: none;
   }
 
+  .languages {
+    margin-right: 0.75rem;
+  }
+
+  .languages a {
+    width: 2.75rem;
+    height: 3rem;
+    font-size: 1.0625rem;
+  }
+
+  .languages a + a {
+    border-left: 0;
+  }
+
+  .languages [aria-current] {
+    display: grid;
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .languages a:hover {
+    background: var(--mist);
+  }
+
+  .languages [aria-current]:hover {
+    background: var(--navy);
+  }
+
   .phone {
     display: flex;
+    justify-content: center;
     gap: 0.6rem;
-    width: auto;
-    padding-inline: 1.25rem;
+    width: 3rem;
     border: 1px solid rgb(8 29 50 / 0.28);
     font-size: 1.125rem;
     font-weight: 600;
@@ -165,10 +279,6 @@
     height: 1.25rem;
   }
 
-  .phone span {
-    display: inline;
-  }
-
   .phone:hover {
     background: var(--navy);
     color: #fff;
@@ -176,5 +286,17 @@
 
   .open {
     display: none;
+  }
+}
+
+/* Below this the bar has room for the phone's icon only. */
+@media (min-width: 70rem) {
+  .phone {
+    width: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .phone span {
+    display: inline;
   }
 }

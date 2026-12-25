@@ -1,11 +1,10 @@
-import { whyUs } from '@/content/site';
 import Count from './Count';
 import s from './Figures.module.css';
 
-export default function Figures() {
+export default function Figures({ t }) {
   return (
     <dl className={s.figures}>
-      {whyUs.figures.map(({ value, label }) => (
+      {t.whyUs.figures.map(({ value, label }) => (
         <div key={label}>
           <dt>{label}</dt>
           <dd>

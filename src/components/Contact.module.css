@@ -19,7 +19,6 @@
 
 .contact dl div {
   padding-block: 1.1rem 1.2rem;
-  border-top: 1px solid var(--line);
 }
 
 .contact dt {
@@ -40,18 +39,20 @@
 }
 
 .contact a {
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  transition: text-decoration-color 0.25s;
+  padding-bottom: 0.08em;
+  background: linear-gradient(currentColor 0 0) no-repeat 0 100% / 0 1px;
+  text-decoration: none;
+  transition: background-size 0.6s var(--ease);
 }
 
 .contact .small a {
-  text-decoration-color: var(--line);
+  box-shadow: 0 1px 0 var(--line);
 }
 
-.contact a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .contact a:hover {
+    background-size: 100% 1px;
+  }
 }
 
 @media (min-width: 64rem) {

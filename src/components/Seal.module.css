@@ -5,6 +5,18 @@
   pointer-events: none;
 }
 
+/* Engraved once, going round, when the page opens. */
+:global(html:not([data-kept])) .seal {
+  mask-image: conic-gradient(from 230deg, #000 var(--pen), transparent calc(var(--pen) + 15%));
+  animation: engrave 3s cubic-bezier(0.4, 0, 0.4, 1) 0.2s backwards;
+}
+
+@keyframes engrave {
+  from {
+    --pen: -15%;
+  }
+}
+
 .seal i {
   position: absolute;
   inset: 0;

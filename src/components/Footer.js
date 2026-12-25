@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { credit, hero, menu } from '@/content/site';
+import { credit } from '@/content/shared';
 import logo from '@/images/richterlabs.png';
 import s from './Footer.module.css';
 
-export default function Footer() {
+export default function Footer({ t: { hero, menu } }) {
   return (
     <footer className={s.footer}>
       <div className={s.brand}>

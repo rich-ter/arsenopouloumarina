@@ -17,8 +17,8 @@
   padding-block: 1.6rem;
 }
 
-.story p + p {
-  border-top: 1px solid var(--line);
+.story p:first-child::before {
+  display: none;
 }
 
 .story strong {

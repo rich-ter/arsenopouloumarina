@@ -1,9 +1,9 @@
-import { contact } from '@/content/site';
+import { reach } from '@/content/shared';
 import room from '@/images/grafeio-diamesolavisis-larisa.jpg';
 import Split from './Split';
 import s from './Contact.module.css';
 
-export default function Contact() {
+export default function Contact({ t: { contact } }) {
   const { kicker, title, imageAlt } = contact;
   return (
     <Split
@@ -14,26 +14,28 @@ export default function Contact() {
       aria-labelledby="contact-title"
     >
       <p className="kicker">{kicker}</p>
-      <h2 id="contact-title">{title}</h2>
+      <h2 id="contact-title" className="ink" data-reveal="">
+        {title}
+      </h2>
       <dl>
-        <div>
+        <div className="rule" data-reveal="">
           <dt>{contact.phonesLabel}</dt>
-          {contact.phones.map(({ label, href }) => (
-            <dd key={href}>
+          {reach.phones.map(({ label, href }) => (
+            <dd key={href} className="ink">
               <a href={href}>{label}</a>
             </dd>
           ))}
         </div>
-        <div>
+        <div className="rule" data-reveal="">
           <dt>{contact.emailLabel}</dt>
-          <dd className={s.small}>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <dd className={`ink ${s.small}`}>
+            <a href={`mailto:${reach.email}`}>{reach.email}</a>
           </dd>
         </div>
-        <div>
+        <div className="rule" data-reveal="">
           <dt>{contact.addressLabel}</dt>
-          <dd className={s.small}>
-            <a href={contact.mapHref} target="_blank" rel="noopener">
+          <dd className={`ink ${s.small}`}>
+            <a href={reach.mapHref} target="_blank" rel="noopener">
               {contact.address}
             </a>
           </dd>

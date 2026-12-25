@@ -1,3 +1,10 @@
+/* How far a line has been written, from left to right. Registered so that it can be animated. */
+@property --pen {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
 :root {
   --navy: #081d32;
   --deep: #051525;
@@ -195,6 +202,85 @@
     }
   }
 
+  /* Motion. One idea throughout: things are written, or drawn, from left to right, as with a pen.
+     .ink     text that is written
+     .rule    a hairline along the top that is drawn (.last: one along the bottom as well)
+     .uncover a photo that is uncovered
+     .intro   the opening of a page, which plays by itself; everything else waits for Motion.js */
+  .rule {
+    position: relative;
+  }
+
+  .rule::before,
+  .rule.last::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: var(--rule, var(--line));
+    transform-origin: 0 50%;
+  }
+
+  .rule.last::after {
+    inset: auto 0 0;
+  }
+
+  .uncover {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .uncover::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: var(--cover, #fff);
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+  }
+
+  [data-reveal='waiting']:is(.ink),
+  [data-reveal='waiting'] .ink {
+    opacity: 0;
+  }
+
+  [data-reveal='waiting'].rule::before,
+  [data-reveal='waiting'].rule.last::after {
+    transform: scaleX(0);
+  }
+
+  [data-reveal='waiting'].uncover::after {
+    transform: none;
+  }
+
+  [data-reveal='shown']:is(.ink),
+  [data-reveal='shown'] .ink,
+  html:not([data-kept]) .intro .ink {
+    mask-image: linear-gradient(100deg, #000 var(--pen), transparent calc(var(--pen) + 40%));
+    animation: ink 1.4s cubic-bezier(0.35, 0.1, 0.3, 1) var(--wait, 0s) backwards;
+  }
+
+  [data-reveal='shown'].rule::before,
+  [data-reveal='shown'].rule.last::after,
+  html:not([data-kept]) .intro .rule::before,
+  html:not([data-kept]) .intro .rule.last::after {
+    animation: draw 1.2s var(--slow) var(--wait, 0s) backwards;
+  }
+
+  [data-reveal='shown'].uncover::after,
+  html:not([data-kept]) .intro .uncover::after {
+    animation: uncover 1.1s cubic-bezier(0.5, 0, 0.1, 1) backwards;
+  }
+
+  [data-reveal='shown'].uncover img,
+  html:not([data-kept]) .intro .uncover img {
+    animation: settle 2.2s var(--ease) backwards;
+  }
+
+  html:not([data-kept]) .intro .follow {
+    animation: follow 0.8s var(--ease) var(--wait, 0s) backwards;
+  }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -204,9 +290,26 @@
 
   /* The page shown for an address that doesn't exist. */
   .missing {
-    padding: calc(var(--space) * 1.4) var(--pad);
+    display: grid;
+    gap: 3.5rem;
+    padding: calc(var(--space) * 1.2) var(--pad);
     background: var(--navy);
     color: #fff;
+  }
+
+  .missing p {
+    margin-top: 0.75rem;
+  }
+
+  .missing .actions {
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .missing {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
   }
 
   .skip {
@@ -234,7 +337,52 @@
   }
 }
 
+@keyframes ink {
+  from {
+    --pen: -40%;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes uncover {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes follow {
+  from {
+    opacity: 0;
+  }
+}
+
+/* From one language to the other the page dissolves; see also data-kept in Shell.js. */
+@view-transition {
+  navigation: auto;
+}
+
+@media print {
+  [data-reveal='waiting'] {
+    opacity: 1 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

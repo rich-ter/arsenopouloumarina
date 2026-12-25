@@ -1,20 +1,21 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { pages, whyUs } from '@/content/site';
 import shelves from '@/images/marina-arsenopoulou-pistopoiiseis.jpg';
 import s from './WhyUs.module.css';
 
-export default function WhyUs() {
-  const { title, points, closing, imageAlt } = whyUs;
-  const marina = pages.practitioner;
+export default function WhyUs({ t }) {
+  const { title, points, closing, imageAlt } = t.whyUs;
+  const marina = t.pages.practitioner;
   return (
     <section id="why-us" aria-labelledby="why-title">
       <div className={s.reasons}>
-        <h2 id="why-title">{title}</h2>
+        <h2 id="why-title" className="ink" data-reveal="">
+          {title}
+        </h2>
         <ul>
           {points.map(({ open, rest }) => (
-            <li key={open}>
-              <strong>{open}</strong> {rest}
+            <li key={open} className="rule" data-reveal="">
+              <strong className="ink">{open}</strong> {rest}
             </li>
           ))}
         </ul>
@@ -22,7 +23,9 @@ export default function WhyUs() {
       <div className={s.closing}>
         <Image src={shelves} alt={imageAlt} placeholder="blur" sizes="100vw" />
         <div>
-          <p>{closing}</p>
+          <p className="ink" data-reveal="">
+            {closing}
+          </p>
           <Link className="button outline" href={marina.href}>
             {marina.label}
           </Link>

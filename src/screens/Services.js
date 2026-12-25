@@ -3,19 +3,15 @@ import Services from '@/components/Services';
 import ServicesHero from '@/components/ServicesHero';
 import StructuredData from '@/components/StructuredData';
 import Training from '@/components/Training';
-import { pages } from '@/content/site';
-import { metadataFor } from '@/lib/seo';
 
-export const metadata = metadataFor(pages.services);
-
-export default function Page() {
+export default function ServicesScreen({ t }) {
   return (
     <main id="main">
-      <ServicesHero />
-      <Services />
-      <Board />
-      <Training />
-      <StructuredData page={pages.services} />
+      <ServicesHero t={t} />
+      <Services t={t} />
+      <Board t={t} />
+      <Training t={t} />
+      <StructuredData t={t} page="services" />
     </main>
   );
 }

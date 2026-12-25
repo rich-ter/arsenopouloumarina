@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // One "not found" page for both languages (src/app/global-not-found.js).
+  experimental: { globalNotFound: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [60, 75],

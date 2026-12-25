@@ -1,6 +1,6 @@
 # arsenopouloumarina.com
 
-Site for Marina Arsenopoulou's mediation centre in Larissa. Three pages, Next.js (App Router), plain CSS Modules, no UI libraries.
+Site for Marina Arsenopoulou's mediation centre in Larissa. Three pages in Greek and English, Next.js (App Router), plain CSS Modules, no UI libraries.
 
 ```bash
 npm install
@@ -9,25 +9,40 @@ npm run build
 npm run lint
 ```
 
+## Two languages
+
+Greek is the main language, at the plain addresses. English is under `/en`, with the same pages.
+
+| Page         | Greek              | English        |
+| ------------ | ------------------ | -------------- |
+| Home         | `/`                | `/en`          |
+| Services     | `/ypiresies`       | `/en/services` |
+| The mediator | `/diamesolavitria` | `/en/mediator` |
+
+The words are in `src/content/el.js` and `src/content/en.js`, under the same names. When you change one, change the other. The files in `src/app/(el)` and `src/app/(en)` only connect an address to a page and a language; the pages themselves are in `src/screens`.
+
+Each page tells Google about its counterpart (`hreflang`), and the switch in the header opens the same page at the same section.
+
 ## Where things are
 
-| To change                                                    | Edit                                                                                                                                |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Any text, number, phone, email or address                    | `src/content/site.js`                                                                                                               |
-| Page titles and descriptions for Google                      | `pages` in `src/content/site.js`                                                                                                    |
-| The facts search engines read behind the scenes (schema.org) | `src/lib/seo.js`                                                                                                                    |
-| Colours, type sizes, spacing                                 | `src/app/globals.css` (top of the file)                                                                                             |
-| A section's layout                                           | `src/components/<Section>.js` and its `.module.css`                                                                                 |
-| Photos                                                       | `src/images/` (keep the file names, or update the import in the component; the names are descriptive on purpose, Google reads them) |
-| The order of the office photos                               | `photos` in `src/components/Office.js`, with their descriptions in `office` in `src/content/site.js`                                |
+| To change                                                               | Edit                                                                                                                                |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Any text                                                                | `src/content/el.js` and `src/content/en.js`                                                                                         |
+| Phones, email, map link, and the numbers that count up on the home page | `src/content/shared.js`                                                                                                             |
+| Page titles and descriptions for Google                                 | `pages` in `src/content/el.js` and `en.js`                                                                                          |
+| The facts search engines read behind the scenes (schema.org)            | `src/lib/seo.js`                                                                                                                    |
+| Colours, type sizes, spacing, the shared animations                     | `src/app/globals.css`                                                                                                               |
+| A section's layout                                                      | `src/components/<Section>.js` and its `.module.css`                                                                                 |
+| Photos                                                                  | `src/images/` (keep the file names, or update the import in the component; the names are descriptive on purpose, Google reads them) |
+| The order of the office photos                                          | `photos` in `src/components/Office.js`, with their descriptions in `office` in the content files                                    |
 
-| Page               | File                              |
-| ------------------ | --------------------------------- |
-| `/`                | `src/app/page.js`                 |
-| `/ypiresies`       | `src/app/ypiresies/page.js`       |
-| `/diamesolavitria` | `src/app/diamesolavitria/page.js` |
+A new page needs an entry in `pages` in both content files, its photos in `src/lib/seo.js`, a screen, and a file under `src/app/(el)` and `src/app/(en)`. The sitemap follows from those.
 
-A new page also needs an entry in `pages` in `src/content/site.js` and its photos in `src/lib/seo.js`. The sitemap follows from those.
+## Animations
+
+One idea throughout: things are written, or drawn, from left to right, as with a pen. Titles are written, hairlines drawn, photos uncovered, and the word on the whiteboard is written as it comes into view (`Board.js`: a patch of clean board lies over the word and is taken away).
+
+`Motion.js` holds back whatever is marked `data-reveal` until it is scrolled into view. People who ask their device for less motion get none of it, and neither does a browser without JavaScript: everything is simply there.
 
 ## Notes
 

@@ -7,7 +7,6 @@
 
 .reasons li {
   padding-block: 1.6rem;
-  border-top: 1px solid var(--line);
 }
 
 .reasons li:last-child {
@@ -90,7 +89,10 @@
 
   .reasons li:first-child {
     padding-top: 0;
-    border-top: 0;
+  }
+
+  .reasons li:first-child::before {
+    display: none;
   }
 
   .reasons li {

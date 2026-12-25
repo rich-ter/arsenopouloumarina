@@ -41,6 +41,29 @@
   object-fit: cover;
 }
 
+/* As a photo is swiped past, it moves a little slower than its frame. */
+@media (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(inline)) {
+    .stage img {
+      width: 116%;
+      max-width: none;
+      margin-left: -8%;
+      aspect-ratio: 116 / 75;
+      animation: slide linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-6.5%);
+  }
+  to {
+    transform: translateX(6.5%);
+  }
+}
+
 .controls {
   display: none;
 }
