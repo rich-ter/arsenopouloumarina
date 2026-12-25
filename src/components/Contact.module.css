@@ -1,106 +1,74 @@
 .contact {
-  --d: min(94vw, 46rem);
-  padding: 4.5rem var(--pad) 5rem;
-  text-align: center;
+  --photo: 19rem;
+  --tall: 44rem;
+  border-top: 1px solid var(--line);
 }
 
-/* The two halves that kept missing each other on the way down end up as one circle. */
-.left,
-.right {
-  top: calc(56% - var(--d) / 2);
-  width: calc(var(--d) / 2);
-  height: var(--d);
+/* On a phone the details come first. */
+.contact > :first-child {
+  order: 2;
 }
 
-.left {
-  right: 50%;
-  border-radius: 100vmax 0 0 100vmax;
-}
-
-.right {
-  left: 50%;
-  border-radius: 0 100vmax 100vmax 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .left,
-    .right {
-      animation: join linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 52%;
-    }
-
-    .left {
-      --from: -70%;
-    }
-
-    .right {
-      --from: 70%;
-    }
-  }
-}
-
-@keyframes join {
-  from {
-    translate: 0 var(--from);
-  }
-  to {
-    translate: 0 0;
-  }
+.contact > :last-child {
+  padding-block: var(--space) 2.5rem;
 }
 
 .contact dl {
-  display: grid;
-  gap: 1.75rem;
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.contact dl div {
+  padding-block: 1.1rem 1.2rem;
+  border-top: 1px solid var(--line);
 }
 
 .contact dt {
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.2rem;
+  color: var(--soft);
 }
 
 .contact dd {
-  font-weight: 600;
-  font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.625rem);
-  line-height: 1.35;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
-.contact .phone {
-  font-family: var(--font-display), serif;
-  font-size: min(11.6vw, 7rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+.contact .small {
+  font-size: min(5.5vw, clamp(1.25rem, 1.1rem + 0.62vw, 1.6875rem));
+  line-height: 1.4;
 }
 
 .contact a {
+  text-decoration-color: transparent;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.25s;
 }
 
-.contact .phone a {
-  text-decoration: none;
+.contact .small a {
+  text-decoration-color: var(--line);
 }
 
-.contact .phone a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.12em;
+.contact a:hover {
+  text-decoration-color: currentColor;
 }
 
-@media (min-width: 60rem) {
-  .contact {
-    padding-block: 7rem 8rem;
+@media (min-width: 64rem) {
+  .contact > :first-child {
+    order: 0;
+  }
+
+  .contact > :last-child {
+    align-content: center;
+    padding-block: 5rem;
   }
 
   .contact dl {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 3rem;
-    margin-top: 3.5rem;
+    margin-top: 2.5rem;
   }
 
-  .contact dl > :first-child {
-    grid-column: 1 / -1;
+  .contact dl div {
+    padding-block: 1.4rem 1.5rem;
   }
 }

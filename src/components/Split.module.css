@@ -1,0 +1,92 @@
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.navy {
+  background: var(--navy);
+  color: #fff;
+}
+
+.photo {
+  height: var(--photo, 46svh);
+  min-height: 16rem;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.navy .photo img {
+  animation: settle 2.2s var(--ease);
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+.text {
+  position: relative;
+  overflow: clip;
+  padding: 1.75rem var(--pad) 2.75rem;
+}
+
+.seal {
+  --seal: 40rem;
+  right: -20rem;
+  bottom: -15rem;
+  opacity: 0.3;
+}
+
+.body {
+  position: relative;
+}
+
+.navy .body {
+  animation: rise 0.9s var(--ease);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+    min-height: var(--tall, calc(100svh - var(--bar)));
+  }
+
+  .photo {
+    position: relative;
+    grid-area: 1 / 2;
+    height: auto;
+  }
+
+  .photo img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .text {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: end;
+    padding-block: 4.5rem 3.25rem;
+  }
+
+  .seal {
+    --seal: 64rem;
+    right: auto;
+    left: -27rem;
+    bottom: -30rem;
+    opacity: 0.36;
+  }
+}

@@ -1,81 +1,62 @@
-.band {
-  --d: min(74vw, 32rem);
+.training {
   display: grid;
-  align-items: center;
-  min-height: clamp(22rem, 106vw, 46rem);
+  gap: 2rem var(--pad);
+  padding: var(--space) var(--pad);
+  background: var(--mist);
 }
 
-/* A square that turns, and a smaller one inside it that turns the other way. */
-.square,
-.inner {
-  left: 50%;
-  top: 50%;
-  width: var(--d);
-  height: var(--d);
-  margin: calc(var(--d) / -2);
-  animation: spin 48s linear infinite;
-}
-
-.inner {
-  --d: min(46vw, 20rem);
-  animation-direction: reverse;
-  animation-duration: 36s;
-}
-
-@keyframes spin {
-  from {
-    rotate: 14deg;
-  }
-  to {
-    rotate: 374deg;
-  }
-}
-
-.pair {
-  background: var(--a);
-  color: var(--b);
-}
-
-.pair img {
-  width: 100%;
-}
-
-.statement {
-  padding: 3.25rem var(--pad) 3.5rem;
-  font-size: clamp(1.6875rem, 1.3rem + 1.75vw, 3.25rem);
-}
-
-.points {
+.head {
   display: grid;
-  gap: 2.75rem;
-  padding: 3.75rem var(--pad) 4.5rem;
+  row-gap: 1.25rem;
 }
 
-@media (min-width: 60rem) {
-  .pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+.photo {
+  --cover: var(--mist);
+  height: 66vw;
+  margin-inline: calc(var(--pad) * -1);
+}
+
+.text p + p {
+  margin-top: 1.1em;
+}
+
+.text ul {
+  margin-block: 1.1rem 1.6rem;
+  padding-inline: 1.25rem;
+  background: #fff;
+}
+
+.text li {
+  padding-block: 0.9rem;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.text li + li {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 64rem) {
+  .training {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(3rem, 5vw, 5.5rem) clamp(3rem, 7vw, 8rem);
   }
 
-  .pair img {
-    height: 100%;
-    min-height: 40vw;
-    object-fit: cover;
-    object-position: 32% 50%;
+  .head {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: start;
   }
 
-  .statement {
-    padding: 5rem var(--pad);
+  .photo {
+    position: sticky;
+    top: calc(var(--bar) + 2.5rem);
+    align-self: start;
+    height: min(44vw, calc(100svh - var(--bar) - 5rem));
+    margin-inline: 0;
   }
 
-  .points {
-    grid-template-columns: 1fr 1fr;
-    gap: 4.5rem 0;
-    padding: 7rem 0 8rem;
-  }
-
-  .points > * {
-    padding-inline: var(--pad);
+  .text ul {
+    padding: 0.5rem 1.75rem;
   }
 }

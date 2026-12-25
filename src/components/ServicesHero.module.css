@@ -1,0 +1,18 @@
+.hero {
+  --photo: 30svh;
+  --tall: min(calc(100svh - var(--bar)), 50rem);
+}
+
+.kicker {
+  color: #cbd6e2;
+}
+
+.hero ul {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .hero ul {
+    margin-top: 2.5rem;
+  }
+}

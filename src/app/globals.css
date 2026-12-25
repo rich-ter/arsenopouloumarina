@@ -1,41 +1,27 @@
-/* The whole design is one rule. A page has two colours, and each is the exact negative of the other (add them up and
-   you get white). Shapes and type are painted in `difference`, so whatever crosses from one side to the other turns
-   into its opposite and stays readable. */
-body,
-.pair-home {
-  --a: #0b3b2e;
-  --b: #f4c4d1;
-}
-
-body:has(main[data-pair='services']),
-.pair-services {
-  --a: #002c57;
-  --b: #ffd3a8;
-}
-
-body:has(main[data-pair='marina']),
-.pair-marina {
-  --a: #3f1730;
-  --b: #c0e8cf;
-}
-
 :root {
-  --pad: max(clamp(1.25rem, 4.2vw, 4.5rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
-  --dock: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  --navy: #081d32;
+  --deep: #051525;
+  --ink: #10263c;
+  --soft: #4d6176;
+  --line: #d6dee6;
+  --mist: #f3f6f9;
+  --brass: #c8a76a;
 
-  --body: clamp(1.0625rem, 1rem + 0.32vw, 1.3125rem);
-  --open: clamp(1.75rem, 1.42rem + 1.45vw, 2.875rem);
-  --say: clamp(1.875rem, 1.32rem + 2.35vw, 4rem);
-  --head: min(13.1vw, 8.75rem);
+  --serif: var(--font-serif), 'Times New Roman', serif;
+  --sans: var(--font-sans), system-ui, sans-serif;
 
-  --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
-  --shut: cubic-bezier(0.7, 0, 0.2, 1);
+  --bar: 4rem;
+  --pad: max(clamp(1.25rem, 4.6vw, 5.25rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --space: clamp(4rem, 2.6rem + 5.4vw, 8.5rem);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --slow: cubic-bezier(0.7, 0, 0.15, 1);
 }
 
-@property --t {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
+@media (min-width: 64rem) {
+  :root {
+    --bar: 5.25rem;
+  }
 }
 
 /* Everything in this layer gives way to the component styles, in whatever order the browser gets them. */
@@ -51,6 +37,7 @@ body:has(main[data-pair='marina']),
   html {
     color-scheme: only light;
     scroll-behavior: smooth;
+    scroll-padding-top: var(--bar);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
@@ -61,21 +48,43 @@ body:has(main[data-pair='marina']),
   }
 
   body {
-    background: var(--b);
-    color: var(--a);
-    font-family: var(--font-text), system-ui, sans-serif;
-    font-size: var(--body);
-    line-height: 1.52;
-    overflow-x: clip;
-    padding-bottom: var(--dock);
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: clamp(1.125rem, 1.06rem + 0.24vw, 1.3125rem);
+    line-height: 1.58;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  img {
-    display: block;
-    max-width: 100%;
-    height: auto;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: min(11vw, clamp(2.375rem, 1.5rem + 3.1vw, 5.25rem));
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    line-height: 1.14;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 1.32rem + 0.75vw, 2.125rem);
+    line-height: 1.22;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 
   a {
@@ -87,6 +96,12 @@ body:has(main[data-pair='marina']),
     list-style: none;
   }
 
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
   button {
     font: inherit;
     color: inherit;
@@ -95,68 +110,78 @@ body:has(main[data-pair='marina']),
     cursor: pointer;
   }
 
-  p,
-  li,
-  dd {
-    text-wrap: pretty;
-  }
-
   :focus-visible {
-    outline: 3px solid currentColor;
-    outline-offset: 3px;
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
 
   ::selection {
-    background: var(--a);
-    color: var(--b);
-  }
-
-  /* Two halves with a line down the middle. */
-  .field {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    background: var(--a);
-  }
-
-  .half,
-  .shape {
-    position: absolute;
-    background: #fff;
-    mix-blend-mode: difference;
-    pointer-events: none;
-  }
-
-  .half {
-    inset: 0 -60% 0 50%;
-  }
-
-  .flip {
-    position: relative;
+    background: var(--navy);
     color: #fff;
-    mix-blend-mode: difference;
   }
 
   .kicker {
-    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.625rem);
-    line-height: 1.25;
-    text-align: center;
-    text-wrap: balance;
-    transition: opacity 0.6s;
+    margin-bottom: 0.6rem;
+    color: var(--soft);
   }
 
-  /* Out of the way while the heading below it slides into place. */
-  .kicker:has(+ [data-met='false']) {
-    opacity: 0;
+  /* A lead paragraph, set in the serif. */
+  .lead {
+    font-family: var(--serif);
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 2.0625rem);
+    line-height: 1.38;
+    letter-spacing: -0.006em;
   }
 
-  .say {
-    font-family: var(--font-display), serif;
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 1.75rem;
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: #fff;
+    font-size: 1.125rem;
     font-weight: 600;
-    font-size: var(--say);
-    line-height: 1.07;
-    letter-spacing: -0.012em;
-    text-wrap: balance;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s;
+  }
+
+  .button.light {
+    border-color: #fff;
+    background: #fff;
+    color: var(--navy);
+  }
+
+  .button.outline {
+    border-color: rgb(255 255 255 / 0.45);
+    background: none;
+    color: #fff;
+  }
+
+  @media (hover: hover) {
+    .button:hover {
+      background: #17405f;
+      border-color: #17405f;
+    }
+
+    .button.light:hover {
+      background: #dfe7ee;
+      border-color: #dfe7ee;
+    }
+
+    .button.outline:hover {
+      background: #fff;
+      border-color: #fff;
+      color: var(--navy);
+    }
   }
 
   .skip {
@@ -165,8 +190,8 @@ body:has(main[data-pair='marina']),
     top: 0.5rem;
     left: 0.5rem;
     padding: 0.75rem 1.25rem;
-    background: var(--b);
-    color: var(--a);
+    background: var(--navy);
+    color: #fff;
     transform: translateY(-200%);
   }
 
@@ -181,16 +206,6 @@ body:has(main[data-pair='marina']),
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-}
-
-.field[data-live='false'] .shape {
-  animation-play-state: paused;
-}
-
-@keyframes turn {
-  to {
-    --t: 360deg;
   }
 }
 

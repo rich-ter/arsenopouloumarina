@@ -1,21 +1,19 @@
 import Office from '@/components/Office';
-import Practitioner from '@/components/Practitioner';
+import Profile from '@/components/Profile';
 import { hero, meta, pages, practitioner } from '@/content/site';
 
 const { href, label } = pages[2];
 
 export const metadata = {
   title: label,
-  description: `${practitioner.title.join(' ')}. ${hero.credentials.join('. ')}.`,
+  description: `${practitioner.title}. ${hero.credentials.join('. ')}.`,
   alternates: { canonical: meta.url + href },
 };
 
-export const viewport = { themeColor: '#3f1730' };
-
 export default function Page() {
   return (
-    <main id="main" data-pair="marina">
-      <Practitioner />
+    <main id="main">
+      <Profile />
       <Office />
     </main>
   );

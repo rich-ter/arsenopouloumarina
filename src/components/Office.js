@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { office } from '@/content/site';
 import one from '@/images/office-1.jpg';
@@ -9,50 +9,27 @@ import three from '@/images/office-3.jpg';
 import four from '@/images/office-4.jpg';
 import five from '@/images/office-5.jpg';
 import six from '@/images/office-6.jpg';
-import Field from './Field';
-import Heading from './Heading';
+import Icon from './Icon';
 import s from './Office.module.css';
 
 const photos = [one, two, three, four, five, six].map((src, i) => ({ src, alt: office.photos[i] }));
-const focus = ['30% 50%', '46% 50%', '58% 50%', '52% 50%', '22% 50%', '74% 50%'];
-const motion = { duration: 620, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'both' };
 
 export default function Office() {
   const box = useRef(null);
   const strip = useRef(null);
-  const origin = useRef('50% 50%');
+  const [at, setAt] = useState(0);
 
-  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (i, behavior) => strip.current.scrollTo({ left: strip.current.clientWidth * i, behavior });
 
-  // The viewer opens out of the photo that was pressed, as a circle, and folds back into it.
-  const open = (i, cell) => {
-    const { left, top, width, height } = cell.getBoundingClientRect();
-    origin.current = `${left + width / 2}px ${top + height / 2}px`;
+  const open = (i) => {
+    setAt(i);
     box.current.showModal();
-    strip.current.scrollTo({ left: strip.current.clientWidth * i, behavior: 'instant' });
-    if (calm()) return;
-    box.current.animate(
-      { clipPath: [`circle(0 at ${origin.current})`, `circle(150vmax at ${origin.current})`] },
-      { ...motion, duration: 900 },
-    );
-  };
-
-  const close = async () => {
-    if (!calm()) {
-      const fold = box.current.animate(
-        { clipPath: [`circle(110vmax at ${origin.current})`, `circle(0 at ${origin.current})`] },
-        motion,
-      );
-      await fold.finished.catch(() => {});
-    }
-    box.current.close();
-    box.current.getAnimations().forEach((a) => a.cancel());
+    show(i, 'instant');
   };
 
   const go = (by) => {
-    const { clientWidth, scrollLeft } = strip.current;
-    const next = (Math.round(scrollLeft / clientWidth) + by + photos.length) % photos.length;
-    strip.current.scrollTo({ left: next * clientWidth, behavior: calm() ? 'instant' : 'smooth' });
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    show((at + by + photos.length) % photos.length, calm ? 'instant' : 'smooth');
   };
 
   const key = (e) => {
@@ -62,49 +39,51 @@ export default function Office() {
     e.preventDefault();
   };
 
-  return (
-    <section id="office" aria-labelledby="office-title">
-      <Field className={s.band}>
-        <span className={`shape ${s.arch}`} aria-hidden="true" />
-        <span className={`shape ${s.bowl}`} aria-hidden="true" />
-        <div>
-          <p className="kicker flip">{office.kicker}</p>
-          <Heading id="office-title" lines={office.title} />
-        </div>
-      </Field>
+  const scrolled = (e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth));
 
-      <Field as="ul" className={s.grid} line={null}>
+  return (
+    <section id="office" className={s.office} aria-labelledby="office-title">
+      <p className="kicker">{office.kicker}</p>
+      <h2 id="office-title">{office.title}</h2>
+
+      <ul className={s.grid}>
         {photos.map(({ src, alt }, i) => (
-          <li key={alt} style={{ '--i': i, '--focus': focus[i] }}>
-            <button type="button" onClick={(e) => open(i, e.currentTarget)}>
-              <Image src={src} alt={alt} placeholder="blur" sizes="(min-width: 60rem) 50vw, 75vw" />
+          <li key={alt}>
+            <button type="button" onClick={() => open(i)}>
+              <Image src={src} alt={alt} placeholder="blur" sizes="(min-width: 64rem) 32vw, 84vw" />
             </button>
           </li>
         ))}
-      </Field>
+      </ul>
 
       <dialog
         ref={box}
         className={s.box}
         aria-labelledby="office-title"
         onKeyDown={key}
-        onCancel={(e) => {
-          e.preventDefault();
-          close();
-        }}
+        onClick={(e) => e.target.closest('img, button') || box.current.close()}
       >
-        <ul ref={strip} className={s.strip}>
+        <ul ref={strip} className={s.strip} onScroll={scrolled}>
           {photos.map(({ src, alt }) => (
             <li key={alt}>
               <Image src={src} alt={alt} placeholder="blur" sizes="100vw" />
             </li>
           ))}
         </ul>
-        <div className={s.dial}>
-          <button type="button" aria-label="Προηγούμενη φωτογραφία" onClick={() => go(-1)} />
-          <button type="button" aria-label="Επόμενη φωτογραφία" onClick={() => go(1)} />
+        <div className={s.controls}>
+          <button type="button" aria-label="Προηγούμενη φωτογραφία" onClick={() => go(-1)}>
+            <Icon name="previous" size={28} />
+          </button>
+          <p aria-live="polite">
+            {at + 1} / {photos.length}
+          </p>
+          <button type="button" aria-label="Επόμενη φωτογραφία" onClick={() => go(1)}>
+            <Icon name="next" size={28} />
+          </button>
         </div>
-        <button type="button" className={s.close} aria-label="Κλείσιμο" onClick={close} />
+        <button type="button" className={s.close} aria-label="Κλείσιμο" onClick={() => box.current.close()}>
+          <Icon name="close" size={28} />
+        </button>
       </dialog>
     </section>
   );

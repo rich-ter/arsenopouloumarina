@@ -1,223 +1,36 @@
 .services {
-  position: relative;
-}
-
-.stage {
-  position: sticky;
-  z-index: 2;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  height: max(46svh, 17rem);
-  transition: height 0.62s var(--shut);
-}
-
-/* Make room to read. */
-.stage[data-open='true'] {
-  height: max(32svh, 12.5rem);
-}
-
-.canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.title {
-  flex: 1;
-  display: grid;
-  align-content: center;
-  gap: 0.35rem;
-  padding: 0 var(--pad) 1.6rem;
-}
-
-/* On a phone the title parts like a curtain while someone is reading, and leaves the stage to the shapes. */
-@media (max-width: 59.99rem) {
-  .title :global(.kicker) {
-    transition: opacity 0.4s;
-  }
-
-  .title h1 > span,
-  .title h1::after {
-    transition-duration: 0.8s;
-  }
-
-  .stage[data-open='true'] :global(.kicker) {
-    opacity: 0;
-  }
-
-  .stage[data-open='true'] h1 > span {
-    translate: -60vw 0;
-  }
-
-  .stage[data-open='true'] h1::after {
-    translate: 60vw 0;
-  }
-}
-
-.list {
-  overflow-anchor: none;
-}
-
-.item {
-  border-bottom: 2px solid var(--a);
-  background: var(--b);
-  color: var(--a);
-  transition:
-    background-color 0.35s,
-    color 0.35s;
-}
-
-.item[data-open='true'] {
-  background: var(--a);
-  color: var(--b);
-}
-
-.item h2 {
-  font: inherit;
-}
-
-.item button {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-  padding: 1.05rem var(--pad) 1.15rem;
-  font-family: var(--font-display), serif;
-  font-weight: 600;
-  font-size: clamp(1.4375rem, 1.08rem + 1.5vw, 2.5rem);
-  line-height: 1.09;
-  letter-spacing: -0.012em;
-  text-align: left;
-  text-wrap: balance;
-}
-
-.item button:focus-visible {
-  outline-offset: -6px;
-}
-
-/* A plus sign on a disc. The disc fills in for the subject that is on stage. */
-.item i {
-  position: relative;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(currentColor, currentColor) no-repeat 50% 50% / 0 0;
-  transition: background-size 0.45s var(--ease);
-}
-
-.item i::before,
-.item i::after {
-  content: '';
-  position: absolute;
-  inset: calc(50% - 1px) 0.72rem;
-  height: 2px;
-  background: currentColor;
-  transition:
-    rotate 0.45s var(--ease),
-    background-color 0.35s;
-}
-
-.item i::after {
-  rotate: 90deg;
-}
-
-.item[data-shown='true'] i {
-  background-size: 110% 110%;
-}
-
-.item[data-shown='true'] i::before,
-.item[data-shown='true'] i::after {
-  background: var(--b);
-}
-
-.item[data-open='true'] i::before,
-.item[data-open='true'] i::after {
-  background: var(--a);
-}
-
-.item[data-open='true'] i::after {
-  rotate: 0deg;
-}
-
-.panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows 0.62s var(--shut),
-    visibility 0s 0.62s;
-}
-
-.item[data-open='true'] .panel {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition:
-    grid-template-rows 0.62s var(--shut),
-    visibility 0s;
-}
-
-.panel > div {
-  min-height: 0;
-  overflow: hidden;
   padding-inline: var(--pad);
 }
 
-.panel p {
-  max-width: 38em;
+.services section {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(3rem, 2.2rem + 3.4vw, 6rem);
 }
 
-.panel p + p {
-  margin-top: 0.85em;
+.services section + section {
+  border-top: 1px solid var(--line);
 }
 
-.panel p:first-child {
-  padding-top: 0.4rem;
+.services h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.875rem);
+  line-height: 1.18;
 }
 
-.panel p:last-of-type {
-  padding-bottom: 2.75rem;
+.services p + p {
+  margin-top: 1em;
 }
 
-@media (min-width: 60rem) {
-  .services {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
+@media (min-width: 64rem) {
+  .services section {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(3rem, 7vw, 8rem);
   }
 
-  .stage,
-  .stage[data-open='true'] {
-    height: calc(100svh - var(--dock));
-    min-height: 32rem;
-  }
-
-  .title {
-    padding-bottom: 4.5rem;
-  }
-
-  .title h1 {
-    font-size: 6.5vw;
-  }
-
-  .list {
-    display: grid;
-    align-content: center;
-    min-height: max(calc(100svh - var(--dock)), 32rem);
-  }
-
-  .item:first-child {
-    border-top: 2px solid var(--a);
-  }
-
-  .item button {
-    padding-block: 1.6rem;
-  }
-
-  .panel p:last-of-type {
-    padding-bottom: 3.25rem;
+  .services h2 {
+    position: sticky;
+    top: calc(var(--bar) + 2.5rem);
+    align-self: start;
+    max-width: 12em;
   }
 }

@@ -1,182 +1,42 @@
 .hero {
-  --H: max(calc(100svh - var(--dock)), 29rem);
-  --fs: min(13.1vw, calc(var(--H) * 0.088));
-  --reach-x: 33vw;
-  --reach-y: 4vh;
+  --face: 28% 74%;
 }
 
-/* The line swings, overshoots, and settles dead centre. */
-.line {
-  animation: settle 3.2s both;
+.name {
+  margin-top: 0.7rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  line-height: 1.3;
 }
 
-@keyframes settle {
-  0% {
-    transform: translateX(-39vw);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.35, 1);
-  }
-  26% {
-    transform: translateX(22vw);
-    animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1);
-  }
-  48% {
-    transform: translateX(-11.5vw);
-    animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1);
-  }
-  67% {
-    transform: translateX(5.5vw);
-    animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1);
-  }
-  83% {
-    transform: translateX(-2vw);
-    animation-timing-function: cubic-bezier(0.55, 0, 0.45, 1);
-  }
-  100% {
-    transform: translateX(0);
-  }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1.4rem;
 }
 
-/* A circle and a square trade places behind her, each turning into its opposite at the line. */
-.circle,
-.square {
-  left: 50%;
-  top: calc(var(--H) * 0.6);
-  translate: calc(cos(var(--t)) * var(--reach-x)) calc(sin(var(--t)) * var(--reach-y));
+.actions :global(.button) {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline: 0.75rem;
 }
 
-.circle {
-  --t: 180deg;
-  --d: min(76vw, calc(var(--H) * 0.56));
-  width: var(--d);
-  height: var(--d);
-  margin: calc(var(--d) / -2);
-  border-radius: 50%;
-  animation: trade-a 28s linear infinite;
-}
-
-.square {
-  --d: min(58vw, calc(var(--H) * 0.44));
-  width: var(--d);
-  height: var(--d);
-  margin: calc(var(--d) / -2);
-  rotate: 12deg;
-  animation:
-    trade-b 28s linear infinite,
-    spin 70s linear infinite;
-}
-
-@keyframes trade-a {
-  from {
-    --t: 180deg;
-  }
-  to {
-    --t: 540deg;
-  }
-}
-
-@keyframes trade-b {
-  from {
-    --t: 0deg;
-  }
-  to {
-    --t: 360deg;
-  }
-}
-
-@keyframes spin {
-  from {
-    rotate: 12deg;
-  }
-  to {
-    rotate: 372deg;
-  }
-}
-
-.screen {
-  position: relative;
-  height: var(--H);
-}
-
-.title {
-  margin-top: 0.12em;
-  font-family: var(--font-display), serif;
-  font-weight: 600;
-  font-size: var(--fs);
-  line-height: 0.97;
-  letter-spacing: -0.02em;
-  text-align: center;
-}
-
-.title span {
-  display: block;
-}
-
-/* Her face, not the photo, is what sits on the line. */
-.marina {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: auto;
-  height: min(calc(var(--H) - 3.4rem - var(--fs) * 2.85), 97vw);
-  max-width: none;
-  transform: translateX(-59.5%);
-}
-
-.credentials {
-  display: grid;
-  gap: 2.75rem;
-  padding: 4rem var(--pad) 4.5rem;
-}
-
-.credentials li {
-  max-width: 19em;
-  margin-inline: auto;
-  font-family: var(--font-display), serif;
-  font-weight: 600;
-  font-size: var(--open);
-  line-height: 1.1;
-  letter-spacing: -0.012em;
-  text-align: center;
-  text-wrap: balance;
-}
-
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .hero {
-    --fs: min(8.4vw, calc(var(--H) * 0.158));
-    --reach-x: min(30vw, 34rem);
-    --reach-y: 3vh;
+    --face: 50% 70%;
   }
 
-  .circle {
-    --d: calc(var(--H) * 0.6);
+  .name {
+    margin-top: 1.4rem;
   }
 
-  .square {
-    --d: calc(var(--H) * 0.47);
+  .actions {
+    gap: 1rem;
+    margin-top: 2.25rem;
   }
 
-  .title {
-    margin-top: 0;
-  }
-
-  .title span {
-    display: inline;
-  }
-
-  .title span:last-child {
-    display: block;
-  }
-
-  .marina {
-    height: calc(var(--H) - 3.2rem - var(--fs) * 1.86);
-  }
-}
-
-@media (min-width: 60rem) {
-  .credentials {
-    grid-template-columns: repeat(3, 1fr);
-    align-items: center;
-    gap: clamp(2rem, 4.5vw, 5rem);
-    padding-block: 6rem 6.5rem;
+  .actions :global(.button) {
+    flex: none;
+    padding-inline: 1.9rem;
   }
 }

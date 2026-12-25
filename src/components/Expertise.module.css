@@ -1,0 +1,27 @@
+.expertise {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  padding: var(--space) var(--pad);
+}
+
+.photo {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .expertise {
+    grid-template: auto 1fr / 5fr 6fr;
+    gap: 2.5rem clamp(3rem, 7vw, 8rem);
+  }
+
+  .expertise > :global(ul) {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+  }
+
+  .photo {
+    display: block;
+    aspect-ratio: 4 / 3;
+  }
+}

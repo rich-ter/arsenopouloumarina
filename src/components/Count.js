@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const DURATION = 2200;
+const DURATION = 2000;
 
 // Counts up from zero the first time it is seen.
 export default function Count({ value }) {
@@ -19,9 +19,10 @@ export default function Count({ value }) {
           return;
         }
         seen.disconnect();
-        const start = performance.now();
+        let start;
         const tick = (now) => {
-          const k = Math.min(Math.max((now - start) / DURATION, 0), 1);
+          start ??= now;
+          const k = Math.min((now - start) / DURATION, 1);
           setShown(Math.round(value * (1 - (1 - k) ** 4)));
           if (k < 1) frame = requestAnimationFrame(tick);
         };

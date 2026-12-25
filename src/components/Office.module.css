@@ -1,103 +1,60 @@
-.band {
-  --d: min(76vw, 32rem);
-  display: grid;
-  align-items: center;
-  min-height: clamp(20rem, 96vw, 42rem);
+.office {
+  padding: var(--space) var(--pad);
+  background: var(--mist);
 }
 
-/* An arch and a bowl pass through each other and add up to a full circle on the way. */
-.arch,
-.bowl {
-  left: 50%;
-  width: var(--d);
-  height: calc(var(--d) / 2);
-  margin-left: calc(var(--d) / -2);
-  animation: turn 18s linear infinite;
-}
-
-.arch {
-  bottom: 50%;
-  border-radius: 100vmax 100vmax 0 0;
-  translate: calc(sin(var(--t)) * var(--d) * 0.34);
-}
-
-.bowl {
-  top: 50%;
-  border-radius: 0 0 100vmax 100vmax;
-  translate: calc(sin(var(--t)) * var(--d) * -0.34);
-}
-
+/* A strip to swipe on a phone, a grid on a wide screen. */
 .grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.75rem calc(var(--pad) * -1) 0;
+  padding-inline: var(--pad);
+  overflow-x: auto;
+  scroll-padding-inline: var(--pad);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.grid::-webkit-scrollbar {
+  display: none;
 }
 
 .grid li {
-  aspect-ratio: 1;
-  background: var(--b);
-}
-
-.grid li:nth-child(4n + 1),
-.grid li:nth-child(4n) {
-  background: var(--a);
+  flex: 0 0 84%;
+  scroll-snap-align: start;
 }
 
 .grid button {
   display: block;
   width: 100%;
-  height: 100%;
   overflow: hidden;
   cursor: zoom-in;
-  animation: mould 20s calc(var(--i) * -3.36s) infinite;
-}
-
-.grid button:focus-visible {
-  outline-offset: -8px;
-  outline-color: #fff;
 }
 
 .grid img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: var(--focus);
-  transition: scale 0.8s var(--ease);
+  transition: transform 0.9s var(--ease);
 }
 
 @media (hover: hover) {
   .grid button:hover img {
-    scale: 1.06;
+    transform: scale(1.04);
   }
 }
 
-.grid[data-live='false'] button {
-  animation-play-state: paused;
-}
+@media (min-width: 64rem) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 3rem 0 0;
+    padding: 0;
+  }
 
-/* Circle, leaf, arch, quarter, and back. The six are out of step, so there is always one on the move. */
-@keyframes mould {
-  0%,
-  18% {
-    border-radius: 50% 50% 50% 50%;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  25%,
-  43% {
-    border-radius: 0% 100% 0% 100%;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  50%,
-  68% {
-    border-radius: 50% 50% 0% 0%;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  75%,
-  93% {
-    border-radius: 100% 0% 0% 0%;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  100% {
-    border-radius: 50% 50% 50% 50%;
+  .grid img {
+    aspect-ratio: 3 / 2;
   }
 }
 
@@ -109,12 +66,23 @@
   height: 100%;
   max-height: none;
   border: 0;
-  background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%);
+  background: var(--deep);
+  color: #fff;
   overflow: hidden;
 }
 
+.box[open] {
+  animation: open 0.35s var(--ease);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+  }
+}
+
 .box::backdrop {
-  background: none;
+  background: var(--deep);
 }
 
 .strip {
@@ -135,98 +103,40 @@
   display: grid;
   place-items: center;
   height: 100%;
-  padding-bottom: 9rem;
+  padding-block: 4.5rem 6rem;
   scroll-snap-align: center;
   scroll-snap-stop: always;
 }
 
 .strip img {
-  width: min(100vw, calc((100dvh - 14rem) * 1.5));
+  width: min(100vw, calc((100dvh - 10.5rem) * 1.5));
 }
 
-/* One circle on the line: its left half goes back, its right half goes on. */
-.dial {
+.controls {
   position: absolute;
   left: 50%;
-  bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: 8rem;
-  height: 8rem;
-  margin-left: -4rem;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transform: translateX(-50%);
 }
 
-.dial button {
+.controls p {
+  min-width: 4rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.box button {
   display: grid;
   place-items: center;
-  border-radius: 100vmax 0 0 100vmax;
-  background: var(--b);
-  color: var(--a);
-}
-
-.dial button + button {
-  border-radius: 0 100vmax 100vmax 0;
-  background: var(--a);
-  color: var(--b);
-}
-
-.dial button::before {
-  content: '';
-  width: 0.95rem;
-  height: 0.95rem;
-  border: solid currentColor;
-  border-width: 0 0 2.5px 2.5px;
-  rotate: 45deg;
-  transition: translate 0.25s var(--ease);
-}
-
-.dial button + button::before {
-  rotate: 225deg;
-}
-
-.dial button:active::before {
-  translate: -4px 0;
-}
-
-.dial button + button:active::before {
-  translate: 4px 0;
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 .close {
   position: absolute;
-  top: calc(0.75rem + env(safe-area-inset-top, 0px));
-  right: 0.75rem;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background: var(--a);
-  color: var(--b);
-}
-
-.close::before,
-.close::after {
-  content: '';
-  position: absolute;
-  inset: calc(50% - 1.25px) 0.95rem;
-  height: 2.5px;
-  background: currentColor;
-  rotate: 45deg;
-}
-
-.close::after {
-  rotate: -45deg;
-}
-
-@media (min-width: 60rem) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .grid li:nth-child(n) {
-    background: var(--b);
-  }
-
-  .grid li:nth-child(odd) {
-    background: var(--a);
-  }
+  top: max(0.5rem, env(safe-area-inset-top, 0px));
+  right: calc(var(--pad) - 0.9rem);
 }

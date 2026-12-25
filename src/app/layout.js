@@ -1,22 +1,21 @@
 import localFont from 'next/font/local';
 import { meta } from '@/content/site';
 import Contact from '@/components/Contact';
-import Curtain from '@/components/Curtain';
-import Dock from '@/components/Dock';
 import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import './globals.css';
 
-const display = localFont({
-  src: '../fonts/noto-serif-display.woff2',
-  weight: '600',
-  variable: '--font-display',
+const serif = localFont({
+  src: '../fonts/literata.woff2',
+  weight: '400',
+  variable: '--font-serif',
   display: 'swap',
   adjustFontFallback: 'Times New Roman',
 });
-const text = localFont({
-  src: '../fonts/sofia-sans.woff2',
+const sans = localFont({
+  src: '../fonts/source-sans.woff2',
   weight: '400 600',
-  variable: '--font-text',
+  variable: '--font-sans',
   display: 'swap',
 });
 
@@ -31,20 +30,19 @@ export const metadata = {
   openGraph: { type: 'website', locale: 'el_GR', siteName: meta.title },
 };
 
-export const viewport = { viewportFit: 'cover' };
+export const viewport = { viewportFit: 'cover', themeColor: '#ffffff' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="el" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable}`}>
+    <html lang="el" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <a className="skip" href="#main">
           Μετάβαση στο περιεχόμενο
         </a>
-        <Dock />
+        <Header />
         {children}
         <Contact />
         <Footer />
-        <Curtain />
       </body>
     </html>
   );

@@ -1,148 +1,91 @@
-/* A board of opposite squares. The circle keeps rolling over it and turns every number it touches. */
-.board {
-  --cell: 50vw;
-}
-
-.head {
+.reasons {
   display: grid;
-  place-items: center;
-  height: calc(var(--cell) * 0.86);
+  gap: 1.75rem;
+  padding: var(--space) var(--pad);
+  background: var(--mist);
 }
 
-.board dl {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.reasons li {
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--line);
 }
 
-.cell {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: space-between;
-  min-height: var(--cell);
-  padding: 0.6rem 0.75rem 1rem 1.125rem;
-  background: var(--a);
+.reasons li:last-child {
+  padding-bottom: 0;
 }
 
-/* The right half is flipped by the field itself, so both cells of the first row start out the same. */
-.cell:nth-child(-n + 2) {
-  background: var(--b);
-}
-
-.cell dt {
-  max-width: 13em;
-  font-size: clamp(1rem, 0.94rem + 0.35vw, 1.3125rem);
-  line-height: 1.24;
+.reasons strong {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 1.24rem + 0.6vw, 1.8125rem);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: -0.008em;
   text-wrap: balance;
 }
 
-.cell dd {
-  font-family: var(--font-display), serif;
-  font-weight: 600;
-  font-size: calc(var(--cell) * 0.43);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  font-feature-settings: 'tnum';
-}
-
-.roller {
-  --d: calc(var(--cell) * 1.16);
-  left: 50%;
-  top: 50%;
-  width: var(--d);
-  height: var(--d);
-  margin: calc(var(--d) / -2);
-  border-radius: 50%;
-  translate: calc(cos(var(--t)) * var(--cell) * 0.52) calc(sin(var(--t)) * var(--cell) * 0.9);
-  animation: turn 24s linear infinite;
-}
-
-.pair {
-  background: var(--b);
-}
-
-.pair img {
-  width: 100%;
-  aspect-ratio: 1.12;
-  object-fit: cover;
-  object-position: 50% 32%;
-}
-
-.points {
-  display: grid;
-  gap: 2.75rem;
-  padding: 3.75rem var(--pad) 4.5rem;
-}
-
 .closing {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  place-items: center;
-  min-height: clamp(26rem, 112vw, 48rem);
-  padding: 5rem var(--pad);
+  align-items: end;
+  min-height: clamp(27rem, 46vw, 44rem);
+  background: var(--deep);
+  color: #fff;
+  overflow: hidden;
+}
+
+.closing img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.closing::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(5 21 37 / 0.94), rgb(5 21 37 / 0.62) 60%, rgb(5 21 37 / 0.35));
+}
+
+.closing > div {
+  display: grid;
+  justify-items: start;
+  gap: 1.75rem;
+  padding: var(--space) var(--pad) clamp(2.75rem, 5vw, 5.5rem);
 }
 
 .closing p {
-  max-width: 15em;
-  font-size: clamp(2.25rem, 1.3rem + 4.3vw, 5.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  text-align: center;
+  max-width: 21em;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 1.35rem + 1.75vw, 3.25rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
 }
 
-.sun {
-  --d: min(88vw, 40rem);
-  left: 50%;
-  top: 50%;
-  width: var(--d);
-  height: var(--d);
-  margin: calc(var(--d) / -2);
-  border-radius: 50%;
-  translate: calc(cos(var(--t)) * 46vw) calc(sin(var(--t)) * 12%);
-  animation: turn 26s linear infinite;
-}
-
-@media (min-width: 60rem) {
-  .board {
-    --cell: 25vw;
+@media (min-width: 64rem) {
+  .reasons {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(3rem, 7vw, 8rem);
   }
 
-  .head {
-    height: calc(var(--cell) * 0.92);
+  .reasons li:first-child {
+    padding-top: 0;
+    border-top: 0;
   }
 
-  .board dl {
-    grid-template-columns: repeat(4, 1fr);
+  .reasons li {
+    padding-block: 2.25rem;
   }
 
-  .cell {
-    padding: 1rem 1.25rem 1.75rem 1.75rem;
-  }
-
-  .cell:nth-child(2) {
-    background: var(--a);
-  }
-
-  .cell:nth-child(4) {
-    background: var(--b);
-  }
-
-  .roller {
-    top: 58%;
-    translate: calc(cos(var(--t)) * var(--cell) * 1.5) calc(sin(var(--t)) * var(--cell) * 0.42);
-    animation-duration: 30s;
-  }
-
-  .pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .pair img {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-
-  .points {
-    gap: 3.25rem;
-    padding: 6.5rem var(--pad) 7rem;
+  .closing > div {
+    gap: 2.5rem;
   }
 }

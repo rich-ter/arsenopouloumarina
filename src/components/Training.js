@@ -1,28 +1,28 @@
-import Image from 'next/image';
 import { training } from '@/content/site';
-import desk from '@/images/training.jpg';
-import Field from './Field';
-import Heading from './Heading';
-import Point from './Point';
+import reading from '@/images/reading.jpg';
+import Photo from './Photo';
 import s from './Training.module.css';
 
 export default function Training() {
-  const { title, statement, points, imageAlt } = training;
+  const { title, lead, paragraphs, programmes, closing, imageAlt } = training;
   return (
-    <section id="mediationtraining" aria-labelledby="training-title">
-      <Field className={s.band}>
-        <span className={`shape ${s.square}`} aria-hidden="true" />
-        <span className={`shape ${s.inner}`} aria-hidden="true" />
-        <Heading id="training-title" lines={title} />
-      </Field>
-      <div className={s.pair}>
-        <p className={`say ${s.statement}`}>{statement}</p>
-        <Image src={desk} alt={imageAlt} placeholder="blur" sizes="(min-width: 60rem) 50vw, 100vw" />
+    <section id="mediationtraining" className={s.training} aria-labelledby="training-title">
+      <div className={s.head}>
+        <h2 id="training-title">{title}</h2>
+        <p className="lead">{lead}</p>
       </div>
-      <div className={s.points}>
-        {points.map((point) => (
-          <Point key={point.open} {...point} />
+      <Photo className={s.photo} src={reading} alt={imageAlt} focus="34% 50%" sizes="(min-width: 64rem) 44vw, 100vw" />
+      <div className={s.text}>
+        {paragraphs.map((text) => (
+          <p key={text}>{text}</p>
         ))}
+        <p>{programmes.intro}</p>
+        <ul>
+          {programmes.list.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+        <p>{closing}</p>
       </div>
     </section>
   );

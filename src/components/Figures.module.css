@@ -1,0 +1,58 @@
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 1.75rem 1rem 1.6rem var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+
+.figures div:nth-child(even) {
+  padding: 1.75rem var(--pad) 1.6rem 1.25rem;
+  border-left: 1px solid var(--line);
+}
+
+.figures dt {
+  max-width: 15em;
+  color: var(--soft);
+  font-size: clamp(1.0625rem, 0.98rem + 0.24vw, 1.25rem);
+  line-height: 1.36;
+  text-wrap: balance;
+}
+
+.figures dd {
+  font-family: var(--serif);
+  font-size: min(14.4vw, clamp(3.375rem, 2.2rem + 4.4vw, 6.75rem));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@media (min-width: 64rem) {
+  .figures {
+    grid-template-columns: repeat(4, 1fr);
+    padding-inline: var(--pad);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .figures div,
+  .figures div:nth-child(even) {
+    gap: 1rem;
+    padding: clamp(2.5rem, 4vw, 4.25rem) 1.5rem clamp(2.5rem, 4vw, 4.25rem) clamp(1.5rem, 2.6vw, 3rem);
+    border: 0;
+  }
+
+  .figures div:first-child {
+    padding-left: 0;
+  }
+
+  .figures div:nth-child(n + 2) {
+    border-left: 1px solid var(--line);
+  }
+}

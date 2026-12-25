@@ -1,72 +1,60 @@
-.band {
-  --d: min(82vw, 34rem);
-  display: grid;
-  align-items: center;
-  min-height: clamp(20rem, 92vw, 44rem);
+.photo {
+  position: relative;
+  height: clamp(13rem, 57vw, 46rem);
+  overflow: hidden;
 }
 
-/* Two half circles slide along the line; now and then they make a whole. */
-.left,
-.right {
-  top: calc(50% - var(--d) / 2);
-  width: calc(var(--d) / 2);
-  height: var(--d);
-  animation: turn 16s linear infinite;
-}
-
-.left {
-  right: 50%;
-  border-radius: 100vmax 0 0 100vmax;
-  translate: 0 calc(sin(var(--t)) * var(--d) * 0.42);
-}
-
-.right {
-  left: 50%;
-  border-radius: 0 100vmax 100vmax 0;
-  translate: 0 calc(sin(var(--t)) * var(--d) * -0.42);
-}
-
-.pair {
-  background: var(--a);
-  color: var(--b);
-}
-
-.pair img {
+.photo img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
 }
 
-.statement {
-  padding: 3.25rem var(--pad) 3.75rem;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .photo img {
+      height: 112%;
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
 }
 
-.points {
+@keyframes drift {
+  from {
+    transform: translateY(-10.7%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.text {
   display: grid;
-  gap: 2.75rem;
-  padding: 3.75rem var(--pad) 4.5rem;
+  gap: 1.5rem;
+  padding: clamp(3rem, 2rem + 4.4vw, 7rem) var(--pad) var(--space);
 }
 
-@media (min-width: 60rem) {
-  .pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+.text p + p {
+  margin-top: 1.15em;
+}
+
+.text :global(.lead) + p {
+  margin-top: 1.6em;
+}
+
+@media (min-width: 64rem) {
+  .photo {
+    height: clamp(30rem, 46vw, 46rem);
   }
 
-  .pair img {
-    height: 100%;
-    min-height: 40vw;
-    object-fit: cover;
-    object-position: 62% 50%;
+  .text {
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(3rem, 7vw, 8rem);
   }
 
-  .statement {
-    padding: 5rem var(--pad);
-    font-size: clamp(2.25rem, 1.05rem + 2.35vw, 3.75rem);
-  }
-
-  .points {
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(2rem, 4.5vw, 5rem);
-    padding-block: 7rem 8rem;
+  .text h2 {
+    max-width: 8em;
   }
 }

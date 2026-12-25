@@ -1,0 +1,47 @@
+.hero {
+  --photo: 52svh;
+  --tall: min(calc(100svh - var(--bar)), 54rem);
+}
+
+.kicker {
+  max-width: 20em;
+  color: #cbd6e2;
+}
+
+/* Each paragraph is one sentence: its opening words stand on the left as a heading, the rest follows on the right. */
+.story {
+  padding: calc(var(--space) - 1.5rem) var(--pad) var(--space);
+}
+
+.story p {
+  padding-block: 1.6rem;
+}
+
+.story p + p {
+  border-top: 1px solid var(--line);
+}
+
+.story strong {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 1.24rem + 0.6vw, 1.8125rem);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+@media (min-width: 64rem) {
+  .story p {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(3rem, 7vw, 8rem);
+    padding-block: 2.5rem;
+  }
+
+  .story strong {
+    max-width: 13em;
+    margin: 0;
+  }
+}

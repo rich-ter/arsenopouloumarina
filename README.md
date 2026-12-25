@@ -16,7 +16,6 @@ npm run lint
 | Any text, number, phone, email or address | `src/content/site.js` |
 | Colours, type sizes, spacing | `src/app/globals.css` (top of the file) |
 | A section's layout | `src/components/<Section>.js` and its `.module.css` |
-| The moving shapes behind the four services | `src/components/scenes.js` |
 | Photos | `src/images/` (keep the file names, or update the import in the component) |
 
 | Page | File |
@@ -25,15 +24,15 @@ npm run lint
 | `/ypiresies` | `src/app/ypiresies/page.js` |
 | `/diamesolavitria` | `src/app/diamesolavitria/page.js` |
 
-A new page also needs a line in `pages` in `src/content/site.js`, an entry in `PAIRS` in `src/components/Curtain.js` and a line in `public/sitemap.xml`.
+A new page also needs a line in `pages` in `src/content/site.js` and in `public/sitemap.xml`.
 
-## How the design works
+## Notes
 
-- Every page has two colours, `--a` and `--b`, and each is the exact negative of the other: their red, green and blue values add up to 255. Shapes and headings are white and painted in `difference`, which is why they turn into the other colour wherever they cross the line or each other. A new colour pair only works if it keeps to that rule.
-- An element between a `.field` and something painted in `difference` must not create a stacking context of its own (no `transform`, `opacity`, `filter` or `z-index` on it), or the text inside it stays white.
-- Nothing moves for visitors who have asked their device for less motion, and nothing moves off screen.
-- Typefaces: Noto Serif Display and Sofia Sans (`src/fonts`, SIL Open Font License), cut down to Greek and Latin.
+- `Split` is the text-and-photo block that opens every page and closes it with the contact details.
+- The line work on the navy panels (`src/images/seal-*.svg`) is drawn like the rosettes on certificates.
+- The photos share one colour treatment: dark neutral walls are shifted to slate so they sit next to the navy. New photos should get the same.
 - The monitor in `office-4.jpg` is blanked out on purpose: the original photo shows a legible inbox. Don't swap the original back in.
+- Typefaces: Literata and Source Sans 3 (`src/fonts`, SIL Open Font License), cut down to Greek and basic Latin.
 
 ## Deployment
 

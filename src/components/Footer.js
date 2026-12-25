@@ -1,12 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { credit, menu } from '@/content/site';
+import { credit, hero, menu } from '@/content/site';
 import logo from '@/images/richterlabs.png';
+import Seal from './Seal';
 import s from './Footer.module.css';
 
 export default function Footer() {
   return (
     <footer className={s.footer}>
+      <Seal className={s.seal} />
+      <div className={s.brand}>
+        <p>{hero.name}</p>
+        <p>{hero.title}</p>
+      </div>
       <nav aria-labelledby="footer-menu">
         <h2 id="footer-menu">{menu.title}</h2>
         <ul>
@@ -20,7 +26,7 @@ export default function Footer() {
       <div>
         <h2>{credit.title}</h2>
         <a href={credit.href} target="_blank" rel="noopener">
-          <Image src={logo} alt="Richterlabs" sizes="220px" />
+          <Image src={logo} alt="Richterlabs" sizes="200px" />
         </a>
       </div>
     </footer>

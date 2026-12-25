@@ -1,0 +1,180 @@
+.header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: var(--bar);
+  padding-inline: var(--pad);
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.name {
+  margin-right: auto;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.625rem);
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav {
+  display: none;
+}
+
+.phone,
+.open {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+}
+
+.phone span {
+  display: none;
+}
+
+.open {
+  margin-right: -0.65rem;
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0 var(--pad) max(1.5rem, env(safe-area-inset-bottom, 0px));
+  border: 0;
+  background: var(--navy);
+  color: #fff;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel[open] {
+  display: flex;
+  flex-direction: column;
+  animation: open 0.4s var(--ease);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+.panel::backdrop {
+  background: var(--navy);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--bar);
+}
+
+.bar button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-right: -0.65rem;
+}
+
+.panel nav {
+  margin-block: 0.5rem 1.75rem;
+}
+
+.panel li {
+  border-bottom: 1px solid rgb(255 255 255 / 0.16);
+}
+
+.panel li a {
+  display: block;
+  padding-block: 0.8rem;
+  font-family: var(--serif);
+  font-size: 1.4375rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.reach {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.reach a {
+  padding-block: 0.25rem;
+  text-decoration: none;
+}
+
+@media (min-width: 64rem) {
+  .nav {
+    display: flex;
+    gap: clamp(1.5rem, 2.8vw, 3.25rem);
+    margin-right: clamp(1.5rem, 2.8vw, 3.25rem);
+  }
+
+  .nav a {
+    position: relative;
+    padding-block: 0.5rem;
+    font-size: 1.125rem;
+    text-decoration: none;
+  }
+
+  .nav a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.2rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 0;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .nav a:hover::after,
+  .nav a[aria-current]::after {
+    transform: none;
+  }
+
+  .phone {
+    display: flex;
+    gap: 0.6rem;
+    width: auto;
+    padding-inline: 1.25rem;
+    border: 1px solid rgb(8 29 50 / 0.28);
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+
+  .phone svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .phone span {
+    display: inline;
+  }
+
+  .phone:hover {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .open {
+    display: none;
+  }
+}

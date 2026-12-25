@@ -1,0 +1,34 @@
+.seal {
+  position: absolute;
+  width: var(--seal, 62rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.seal i {
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat;
+  animation: turn 260s linear infinite;
+}
+
+.seal i:nth-child(1) {
+  background-image: url('../images/seal-1.svg');
+}
+
+.seal i:nth-child(2) {
+  background-image: url('../images/seal-2.svg');
+  animation-direction: reverse;
+  animation-duration: 200s;
+}
+
+.seal i:nth-child(3) {
+  background-image: url('../images/seal-3.svg');
+  animation-duration: 140s;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

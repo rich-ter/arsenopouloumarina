@@ -1,0 +1,54 @@
+.areas {
+  border-top: 1px solid var(--line);
+}
+
+.areas li {
+  border-bottom: 1px solid var(--line);
+}
+
+.areas a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding-block: 1.15rem;
+  font-family: var(--serif);
+  font-size: clamp(1.3125rem, 1.18rem + 0.62vw, 1.8125rem);
+  line-height: 1.26;
+  letter-spacing: -0.006em;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.areas svg {
+  color: var(--soft);
+  transition: transform 0.35s var(--ease);
+}
+
+.dark,
+.dark li {
+  border-color: rgb(255 255 255 / 0.18);
+}
+
+.dark a {
+  padding-block: 0.85rem;
+  font-family: var(--sans);
+  font-size: clamp(1.0625rem, 0.98rem + 0.24vw, 1.25rem);
+  letter-spacing: 0;
+}
+
+.dark svg {
+  color: var(--brass);
+}
+
+@media (hover: hover) {
+  .areas a:hover svg {
+    transform: translateX(6px);
+  }
+}
+
+@media (min-width: 64rem) {
+  .areas:not(.dark) a {
+    padding-block: 1.6rem;
+  }
+}
