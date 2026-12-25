@@ -3,9 +3,9 @@ import Figures from '@/components/Figures';
 import Hero from '@/components/Hero';
 import Mediation from '@/components/Mediation';
 import WhyUs from '@/components/WhyUs';
-import { meta } from '@/content/site';
+import { meta, search } from '@/content/site';
 
-export const metadata = { alternates: { canonical: meta.url } };
+export const metadata = { ...search.home, alternates: { canonical: meta.url } };
 
 export default function Home() {
   return (

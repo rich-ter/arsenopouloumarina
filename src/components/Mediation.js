@@ -1,15 +1,12 @@
-import Image from 'next/image';
 import { mediation } from '@/content/site';
-import board from '@/images/whiteboard.jpg';
+import Board from './Board';
 import s from './Mediation.module.css';
 
 export default function Mediation() {
-  const { title, lead, paragraphs, imageAlt } = mediation;
+  const { title, lead, paragraphs } = mediation;
   return (
     <section id="mediation" aria-labelledby="mediation-title">
-      <div className={s.photo}>
-        <Image src={board} alt={imageAlt} placeholder="blur" sizes="100vw" />
-      </div>
+      <Board />
       <div className={s.text}>
         <h2 id="mediation-title">{title}</h2>
         <div>

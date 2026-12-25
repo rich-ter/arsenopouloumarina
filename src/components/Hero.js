@@ -14,7 +14,10 @@ export default function Hero() {
       photo={{ src: marina, alt: hero.imageAlt, focus: 'var(--face)', preload: true, fetchPriority: 'high' }}
     >
       <h1>{hero.title}</h1>
-      <p className={s.name}>{hero.name}</p>
+      <p className={s.name}>
+        {hero.name}
+        <span>{hero.role}</span>
+      </p>
       <div className={s.actions}>
         <a className="button light" href="#contact">
           {contact.title}

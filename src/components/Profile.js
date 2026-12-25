@@ -1,4 +1,4 @@
-import { practitioner } from '@/content/site';
+import { hero, practitioner } from '@/content/site';
 import portrait from '@/images/marina-portrait.jpg';
 import Credentials from './Credentials';
 import Split from './Split';
@@ -14,6 +14,7 @@ export default function Profile() {
       >
         <p className={`kicker ${s.kicker}`}>{kicker}</p>
         <h1>{title}</h1>
+        <p className={s.role}>{hero.role}</p>
         <Credentials />
       </Split>
       <div className={s.story}>

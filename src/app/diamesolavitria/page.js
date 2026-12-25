@@ -1,12 +1,12 @@
+import Board from '@/components/Board';
 import Office from '@/components/Office';
 import Profile from '@/components/Profile';
-import { hero, meta, pages, practitioner } from '@/content/site';
+import { meta, pages, search } from '@/content/site';
 
-const { href, label } = pages[2];
+const { href } = pages[2];
 
 export const metadata = {
-  title: label,
-  description: `${practitioner.title}. ${hero.credentials.join('. ')}.`,
+  ...search.practitioner,
   alternates: { canonical: meta.url + href },
 };
 
@@ -14,6 +14,7 @@ export default function Page() {
   return (
     <main id="main">
       <Profile />
+      <Board />
       <Office />
     </main>
   );

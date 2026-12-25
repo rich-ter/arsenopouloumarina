@@ -14,6 +14,7 @@ npm run lint
 | To change | Edit |
 | --- | --- |
 | Any text, number, phone, email or address | `src/content/site.js` |
+| Page titles and descriptions for Google | `search` in `src/content/site.js` |
 | Colours, type sizes, spacing | `src/app/globals.css` (top of the file) |
 | A section's layout | `src/components/<Section>.js` and its `.module.css` |
 | Photos | `src/images/` (keep the file names, or update the import in the component) |

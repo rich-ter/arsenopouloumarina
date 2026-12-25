@@ -20,7 +20,7 @@
 .figures dt {
   max-width: 15em;
   color: var(--soft);
-  font-size: clamp(1.0625rem, 0.98rem + 0.24vw, 1.25rem);
+  font-size: min(5vw, clamp(1.0625rem, 0.98rem + 0.24vw, 1.25rem));
   line-height: 1.36;
   text-wrap: balance;
 }

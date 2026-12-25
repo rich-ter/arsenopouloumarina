@@ -1,13 +1,13 @@
+import Board from '@/components/Board';
 import Services from '@/components/Services';
 import ServicesHero from '@/components/ServicesHero';
 import Training from '@/components/Training';
-import { meta, pages, services, training } from '@/content/site';
+import { meta, pages, search } from '@/content/site';
 
-const { href, label } = pages[1];
+const { href } = pages[1];
 
 export const metadata = {
-  title: label,
-  description: `${[...services.items.map(({ title }) => title), training.title].join('. ')}.`,
+  ...search.services,
   alternates: { canonical: meta.url + href },
 };
 
@@ -16,6 +16,7 @@ export default function Page() {
     <main id="main">
       <ServicesHero />
       <Services />
+      <Board />
       <Training />
     </main>
   );
