@@ -1,0 +1,160 @@
+/* Colours are sampled from the office itself: plaster wall, pale wall, birch table, pomegranate. */
+:root {
+  --wall: #e9e6e5;
+  --wall-shade: #d9d4d2;
+  --plaster: #4b4642;
+  --plaster-deep: #393431;
+  --ink: #2f2a28;
+  --ink-soft: #655d59;
+  --birch: #ebc993;
+  --pome: #a72a20;
+  --pome-deep: #8a2018;
+  --chalk: #f5f1ef;
+
+  /* One left and right edge for every section; on very wide screens it moves in so lines stay readable. */
+  --pad: max(clamp(1.25rem, 3.4vw, 3.5rem), (100vw - 108rem) / 2);
+  --gap: clamp(5.5rem, 11vw, 11.5rem);
+  --bar: 4rem;
+
+  --step-0: clamp(1.0625rem, 0.99rem + 0.32vw, 1.25rem);
+  --step-1: clamp(1.3125rem, 1.14rem + 0.8vw, 1.875rem);
+  --step-2: clamp(1.5625rem, 1.27rem + 1.3vw, 2.5rem);
+  --step-4: clamp(2.375rem, 1.35rem + 4.2vw, 5.25rem);
+
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --walk: cubic-bezier(0.62, 0.05, 0.24, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--font-text), system-ui, sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.62;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+dl {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--birch);
+  color: var(--ink);
+}
+
+/* The whole page sits on the title's grid: 14 columns, no gutters. Space is made by leaving columns empty. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  padding-inline: var(--pad);
+}
+
+.heading {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: var(--step-4);
+  line-height: 1.02;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+
+.kicker {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: var(--step-2);
+  line-height: 1.15;
+  margin-bottom: 0.3em;
+  text-wrap: balance;
+  opacity: 0.72;
+}
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.plaster {
+  background-color: var(--plaster);
+  background-image: url('../images/plaster.webp');
+  background-size: 1500px auto;
+  color: var(--chalk);
+}
+
+.skip {
+  position: fixed;
+  z-index: 30;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--chalk);
+  color: var(--ink);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

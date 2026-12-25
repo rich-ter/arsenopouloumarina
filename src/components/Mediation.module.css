@@ -1,0 +1,65 @@
+.frame {
+  overflow: clip;
+}
+
+.frame img {
+  width: 100%;
+}
+
+.body {
+  row-gap: 1.75rem;
+  padding-block: clamp(3rem, 6vw, 6rem) var(--gap);
+}
+
+.body > * {
+  grid-column: 1 / -1;
+}
+
+.text {
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 60rem) {
+  .frame {
+    height: min(88svh, 52vw);
+  }
+
+  .frame img {
+    height: 118%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  .body h2 {
+    grid-column: 1 / 7;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--bar) + 2.5rem);
+  }
+
+  .text {
+    grid-column: 8 / -1;
+    padding-top: 0.6rem;
+  }
+
+  .text p:last-child {
+    max-width: 38em;
+  }
+}
+
+/* The photo drifts a little inside its frame, where the browser can tie that to scrolling by itself. */
+@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .frame img {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(-15%);
+  }
+}

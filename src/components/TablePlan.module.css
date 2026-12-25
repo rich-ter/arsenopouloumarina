@@ -1,0 +1,97 @@
+.stage {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.seatbox {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16cqw;
+  height: 16cqw;
+  margin: -8cqw 0 0 -8cqw;
+  transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw)) rotate(var(--turn)) translateY(var(--pull, 0cqw))
+    rotate(calc(var(--turn) * -1)) scale(var(--scale));
+  transition:
+    transform 1.1s var(--walk) var(--delay),
+    opacity 0.6s var(--delay);
+}
+
+/* Not seated yet: each chair stands a little way back from its place. */
+.stage[data-seated='false'] {
+  --pull: -9cqw;
+}
+
+/* Shadow sits outside the rotation so the light always falls from the same side. */
+.seatbox::before {
+  content: '';
+  position: absolute;
+  inset: 8% 4% -10% 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(20 15 12 / 0.62), rgb(20 15 12 / 0.3) 55%, transparent);
+}
+
+.shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(var(--turn));
+  transition: transform 1.1s var(--walk) var(--delay);
+}
+
+.legs {
+  fill: #c99a5c;
+}
+
+.seat {
+  fill: var(--seat);
+}
+
+.back {
+  fill: var(--back);
+}
+
+.fold {
+  fill: none;
+  stroke: rgb(30 20 14 / 0.16);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.one {
+  --seat: #f1ecea;
+  --back: #fffdfc;
+}
+
+.two {
+  --seat: #c98f4c;
+  --back: #dba868;
+}
+
+.mediator {
+  --seat: #a72a20;
+  --back: #c5392c;
+}
+
+.table {
+  position: absolute;
+  left: calc(50cqw - var(--w) * 0.5cqw);
+  top: calc((var(--y) - var(--h) / 2) * 1cqw);
+  width: calc(var(--w) * 1cqw);
+  height: calc(var(--h) * 1cqw);
+  border-radius: calc(var(--r) * 1cqw);
+  background: var(--birch) url('../images/birch.webp') center / 38cqw auto;
+  box-shadow:
+    inset 0 0 0 0.25cqw rgb(255 246 226 / 0.55),
+    0 0.5cqw 0 #b98c50,
+    1.2cqw 2.4cqw 3.4cqw rgb(20 15 12 / 0.5);
+  transition:
+    width 1s var(--walk),
+    height 1s var(--walk),
+    top 1s var(--walk),
+    left 1s var(--walk),
+    border-radius 1s var(--walk);
+}

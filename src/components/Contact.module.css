@@ -1,0 +1,96 @@
+.contact {
+  background: var(--pome);
+  color: #fff;
+}
+
+.text {
+  padding: calc(var(--gap) * 0.8) var(--pad);
+}
+
+.ways {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 2.75rem;
+}
+
+.ways dt {
+  margin-bottom: 0.25rem;
+}
+
+.ways dd {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(1.0625rem, 5.5vw, 1.5rem);
+  line-height: 1.3;
+}
+
+.ways .email {
+  white-space: nowrap;
+}
+
+.ways .phone {
+  font-weight: 300;
+  font-size: clamp(1.75rem, 11.2vw, 5.25rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.ways a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgb(255 255 255 / 0.45);
+  transition: text-decoration-color 0.2s;
+}
+
+.ways .phone a {
+  text-decoration-color: transparent;
+}
+
+.ways a:hover {
+  text-decoration-color: currentColor;
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 78%;
+}
+
+@media (min-width: 60rem) {
+  .contact {
+    display: grid;
+    grid-template-columns: 8fr 6fr;
+  }
+
+  .photo {
+    position: relative;
+  }
+
+  .photo img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 70% 70%;
+  }
+
+  .ways {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    margin-top: 3.5rem;
+  }
+
+  .ways dd {
+    font-size: clamp(1.125rem, 1.65vw, 1.75rem);
+  }
+
+  .ways .phone {
+    font-size: clamp(3rem, 5.8vw, 6.5rem);
+  }
+
+  .ways > :first-child {
+    grid-column: 1 / -1;
+  }
+}

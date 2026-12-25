@@ -1,0 +1,73 @@
+.footer {
+  row-gap: 2.75rem;
+  padding-block: clamp(3rem, 5vw, 5rem);
+  font-size: 1rem;
+}
+
+.footer > * {
+  grid-column: 1 / -1;
+}
+
+.footer h2 {
+  margin-bottom: 0.9rem;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.footer a {
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.menu ul {
+  columns: 2;
+  column-gap: 1.5rem;
+}
+
+.menu li {
+  break-inside: avoid;
+}
+
+.menu li a,
+.reach a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+.reach p {
+  overflow-wrap: anywhere;
+}
+
+.reach p:first-of-type a {
+  display: block;
+}
+
+.reach p:last-child {
+  padding-top: 0.3rem;
+}
+
+.credit img {
+  width: 13.75rem;
+}
+
+@media (min-width: 60rem) {
+  .menu {
+    grid-column: 1 / 7;
+  }
+
+  .menu ul {
+    max-width: 30rem;
+  }
+
+  .reach {
+    grid-column: 8 / 11;
+  }
+
+  .credit {
+    grid-column: 12 / -1;
+  }
+}

@@ -1,0 +1,45 @@
+.bio {
+  background: var(--wall-shade);
+}
+
+.portrait img {
+  width: 100%;
+}
+
+.text {
+  padding: 3rem var(--pad) var(--gap);
+}
+
+.story {
+  display: grid;
+  gap: 1.35rem;
+  margin-top: 2.25rem;
+}
+
+@media (min-width: 60rem) {
+  .bio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .portrait {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  .portrait img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 30%;
+  }
+
+  .text {
+    padding: var(--gap) var(--pad) var(--gap) clamp(2.5rem, 7vw, 8rem);
+  }
+
+  .story {
+    margin-top: 3rem;
+    max-width: 37em;
+  }
+}

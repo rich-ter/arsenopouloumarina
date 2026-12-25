@@ -1,0 +1,87 @@
+.head {
+  padding: var(--gap) var(--pad) clamp(2.5rem, 6vw, 4rem);
+}
+
+.service h3 {
+  padding: 2rem var(--pad) 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 350;
+  font-size: var(--step-2);
+  line-height: 1.12;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.service p {
+  padding: 1.1rem var(--pad) 4rem;
+}
+
+.inline {
+  display: flow-root;
+  overflow: clip;
+  background-size: 900px auto;
+}
+
+.inline > * {
+  width: min(100%, 30rem);
+  margin: -7% auto;
+}
+
+.floor {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .services {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .head {
+    padding-bottom: 0;
+  }
+
+  .text {
+    padding-bottom: 12svh;
+  }
+
+  .inline {
+    display: none;
+  }
+
+  .service {
+    min-height: 86svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem clamp(2rem, 5vw, 6rem) 3rem var(--pad);
+  }
+
+  .service:first-of-type {
+    min-height: 70svh;
+  }
+
+  .service h3 {
+    padding: 0;
+    max-width: 17em;
+  }
+
+  .service p {
+    padding: 1.4rem 0 0;
+    max-width: 36em;
+  }
+
+  .floor {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+  }
+
+  .plan {
+    width: min(100%, 100svh);
+    padding-top: calc(var(--bar) * 0.5);
+  }
+}
