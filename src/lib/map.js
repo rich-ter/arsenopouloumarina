@@ -53,11 +53,13 @@ const load = async () => {
       }),
     ),
   );
+  // Features come in groups that reach far beyond the drawing: only the outlines that touch it are kept.
+  const seen = (line) =>
+    line.some(({ x }) => x > -40 && x < size.width + 40) && line.some(({ y }) => y > -40 && y < size.height + 40);
   return parts
     .flat()
-    .filter(({ lines }) =>
-      lines.some((line) => line.some(({ x, y }) => x > -40 && y > -40 && x < size.width + 40 && y < size.height + 40)),
-    );
+    .map((f) => ({ ...f, lines: f.lines.filter(seen) }))
+    .filter(({ lines }) => lines.length);
 };
 
 // Without a connection the site can still be worked on: the map is an empty field. A real build has to have it.
@@ -97,7 +99,7 @@ export const drawing = async () => {
   const line = ({ classes, width }) =>
     `<path stroke-width="${width}" d="${path(all.filter((f) => f.type === 2 && f.layer === 'transportation' && classes.includes(f.properties.class)))}"/>`;
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size.width} ${size.height}" fill-rule="evenodd">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size.width} ${size.height}">`,
     `<path fill="#e6ecf2" d="M0 0h${size.width}v${size.height}H0z"/>`,
     fill('#d3e0d9', [...area('landcover', (f) => ['grass', 'wood'].includes(f.properties.class)), ...area('park')]),
     fill('#b9cadb', area('water')),
