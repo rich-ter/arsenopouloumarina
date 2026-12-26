@@ -115,23 +115,60 @@ export const drawing = async () => {
   ].join('');
 };
 
+// Greek names in Latin letters, the way the signs have them. The data has only some of them, and spelled in many ways.
+const pairs = { ου: 'ou', ού: 'ou', γγ: 'ng', γξ: 'nx', γχ: 'nch' };
+const letters = Object.fromEntries(
+  ['α a', 'β v', 'γ g', 'δ d', 'ε e', 'ζ z', 'η i', 'θ th', 'ι i', 'κ k', 'λ l', 'μ m', 'ν n', 'ξ x', 'ο o', 'π p']
+    .concat(['ρ r', 'σ s', 'ς s', 'τ t', 'υ y', 'φ f', 'χ ch', 'ψ ps', 'ω o'])
+    .map((pair) => pair.split(' ')),
+);
+const latin = (name) =>
+  name.replace(/\p{L}+/gu, (word) => {
+    const plain = word
+      .toLowerCase()
+      .replace(/ου|ού|γγ|γξ|γχ/g, (pair) => pairs[pair])
+      .replace(/^μπ/, 'b')
+      .replace(/([αεηάέή])[υύ](?=[θκξπσςτφχψ]|$)/g, '$1f')
+      .replace(/([αεηάέή])[υύ]/g, '$1v')
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .replace(/[α-ω]/g, (letter) => letters[letter]);
+    return word[0] === word[0].toUpperCase() ? plain[0].toUpperCase() + plain.slice(1) : plain;
+  });
+
 // Street names, each laid along a straight stretch of its street and clear of the others.
+const distance = (a, b) => {
+  const [dx, dy] = [b.x - a.x, b.y - a.y];
+  const t = Math.max(0, Math.min(1, ((middle.x - a.x) * dx + (middle.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(a.x + t * dx - middle.x, a.y + t * dy - middle.y);
+};
+const nearness = (line) => Math.min(...line.slice(1).map((b, i) => distance(line[i], b)));
+
+// `ours` is the street of the office. It is too short for the data to carry its name, so it goes on the road that passes
+// closest to the building.
 export const streetNames = async (lang, ours) => {
   const letter = 7.6;
   const taken = [{ x: middle.x, y: middle.y - 30, r: 34 }];
   const placed = [];
-  const streets = (await features())
+  const all = await features();
+  const own = all
+    .filter((f) => f.type === 2 && f.layer === 'transportation')
+    .flatMap(({ lines }) => lines)
+    .filter((line) => line.length > 1)
+    .sort((a, b) => nearness(a) - nearness(b))
+    .slice(0, 1);
+  const streets = all
     .filter((f) => f.type === 2 && f.layer === 'transportation_name')
     .map(({ properties: p, lines }) => ({
-      name: p[`name:${lang}`] ?? (lang === 'el' ? undefined : p['name:latin']) ?? p.name,
-      ours: p.name === ours,
+      name: p.name && (lang === 'el' ? p.name : latin(p.name)),
+      theirs: p.name !== ours,
       minor: ['path', 'service', 'pedestrian'].includes(p.class),
       lines,
     }))
-    .filter(({ name }) => name)
-    .sort((a, b) => b.ours - a.ours || a.minor - b.minor);
+    .filter(({ name, theirs }) => name && theirs)
+    .sort((a, b) => a.minor - b.minor);
+  if (own.length) streets.unshift({ name: lang === 'el' ? ours : latin(ours), ours: true, lines: own });
 
-  let named = false;
   for (const { name, ours: mine, lines } of streets) {
     const length = name.length * letter + 12;
     for (const points of lines) {
@@ -145,27 +182,26 @@ export const streetNames = async (lang, ours) => {
           end = next;
         }
         const reachable = Math.hypot(end.x - a.x, end.y - a.y);
-        // Her own street gets its name even where it is a little short for it.
-        const count = Math.floor(reachable / (mine ? length * 0.8 : length));
+        const count = Math.floor(reachable / length) || (mine ? 1 : 0);
         return Array.from({ length: count }, (_, n) => {
           const t = (n + 0.5) / count;
           let angle = (Math.atan2(end.y - a.y, end.x - a.x) * 180) / Math.PI;
           if (angle > 90) angle -= 180;
           if (angle <= -90) angle += 180;
-          return { x: a.x + (end.x - a.x) * t, y: a.y + (end.y - a.y) * t, angle };
+          return { x: a.x + (end.x - a.x) * t, y: a.y + (end.y - a.y) * t, angle, reachable };
         });
       });
       const far = ({ x, y }) => Math.hypot(x - middle.x, y - middle.y);
-      for (const spot of spots.sort((a, b) => far(a) - far(b))) {
+      spots.sort((a, b) => (mine ? b.reachable - a.reachable : far(a) - far(b)));
+      for (const spot of mine ? spots.slice(0, 1) : spots) {
         const turn = (spot.angle * Math.PI) / 180;
         const dots = Array.from({ length: Math.ceil(length / 16) + 1 }, (_, n) => {
           const along = -length / 2 + n * 16;
           return { x: spot.x + Math.cos(turn) * along, y: spot.y + Math.sin(turn) * along, r: 11 };
         });
-        if (mine && named) continue;
         const again = placed.some((p) => p.name === name && Math.hypot(p.x - spot.x, p.y - spot.y) < 420);
-        if (again || dots.some((d) => taken.some((o) => Math.hypot(d.x - o.x, d.y - o.y) < d.r + o.r))) continue;
-        named ||= mine;
+        if (!mine && (again || dots.some((d) => taken.some((o) => Math.hypot(d.x - o.x, d.y - o.y) < d.r + o.r))))
+          continue;
         taken.push(...dots);
         placed.push({ name, ours: mine, ...spot });
       }
