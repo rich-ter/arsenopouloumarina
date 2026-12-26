@@ -25,6 +25,13 @@ const range = (centre, half) => {
   return Array.from({ length: Math.floor(centre + half) - from + 1 }, (_, i) => from + i);
 };
 
+// Tiles overlap. A building belongs to the one its middle is in; drawn from both, the two copies cancel each other out.
+const within = (line, extent) =>
+  ['x', 'y'].every((axis) => {
+    const middle = line.reduce((sum, p) => sum + p[axis], 0) / line.length;
+    return middle >= 0 && middle < extent;
+  });
+
 // Every feature near the office as { layer, type, properties, lines }, in pixels of the drawing.
 const load = async () => {
   const { tiles } = await (await get('https://tiles.openfreemap.org/planet')).json();
@@ -46,7 +53,10 @@ const load = async () => {
               layer: layer.name,
               type: feature.type,
               properties: feature.properties,
-              lines: feature.loadGeometry().map((line) => line.map(place)),
+              lines: feature
+                .loadGeometry()
+                .filter((line) => layer.name !== 'building' || within(line, layer.extent))
+                .map((line) => line.map(place)),
             };
           }),
         );
