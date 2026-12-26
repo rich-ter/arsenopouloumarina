@@ -12,7 +12,7 @@ export default async function Location({ t: { lang, contact } }) {
       <a className={s.map} href={reach.mapHref} target="_blank" rel="noopener" aria-label={label}>
         <span className={s.sheet}>
           {/* eslint-disable-next-line @next/next/no-img-element -- a drawing: there is nothing to optimise */}
-          <img src="/larisa.svg" alt="" width={size.width} height={size.height} loading="lazy" decoding="async" />
+          <img src="/map-larisa.svg" alt="" width={size.width} height={size.height} loading="lazy" decoding="async" />
           <svg viewBox={`0 0 ${size.width} ${size.height}`} className={s.names} aria-hidden="true">
             {names.map(({ name, ours, x, y, angle }) => (
               <text
