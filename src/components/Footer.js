@@ -1,15 +1,27 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { credit } from '@/content/shared';
+import { credit, reach } from '@/content/shared';
 import logo from '@/images/richterlabs.png';
 import s from './Footer.module.css';
 
-export default function Footer({ t: { hero, menu } }) {
+// The details are left out, by the styles, on the pages that show them in full just above.
+export default function Footer({ t: { contact, hero, menu } }) {
   return (
     <footer className={s.footer}>
       <div className={s.brand}>
         <p>{hero.name}</p>
         <p>{hero.title}</p>
+        <address>
+          <a href={reach.mapHref} target="_blank" rel="noopener">
+            {contact.address}
+          </a>
+          {reach.phones.map(({ label, href }) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
+          ))}
+          <a href={`mailto:${reach.email}`}>{reach.email}</a>
+        </address>
       </div>
       <nav aria-labelledby="footer-menu">
         <p id="footer-menu">{menu.title}</p>

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import shelves from '@/images/marina-arsenopoulou-pistopoiiseis.jpg';
+import p from './Points.module.css';
 import s from './WhyUs.module.css';
 
 export default function WhyUs({ t }) {
@@ -8,7 +9,7 @@ export default function WhyUs({ t }) {
   const marina = t.pages.practitioner;
   return (
     <section id="why-us" aria-labelledby="why-title">
-      <div className={s.reasons}>
+      <div className={p.points}>
         <h2 id="why-title" className="ink" data-reveal="">
           {title}
         </h2>

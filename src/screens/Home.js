@@ -1,3 +1,4 @@
+import Contact from '@/components/Contact';
 import Expertise from '@/components/Expertise';
 import Figures from '@/components/Figures';
 import Hero from '@/components/Hero';
@@ -13,6 +14,7 @@ export default function Home({ t }) {
       <Expertise t={t} />
       <Mediation t={t} />
       <WhyUs t={t} />
+      <Contact t={t} />
       <StructuredData t={t} page="home" />
     </main>
   );

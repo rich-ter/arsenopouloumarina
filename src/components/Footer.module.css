@@ -18,6 +18,24 @@
   color: #cbd6e2;
 }
 
+.brand address {
+  display: grid;
+  justify-items: start;
+  margin-top: 1.4rem;
+  font-size: 1.0625rem;
+  font-style: normal;
+  line-height: 1.35;
+}
+
+.brand address a {
+  padding-block: 0.4rem;
+  text-decoration: none;
+}
+
+body:has(:global(#contact)) .brand address {
+  display: none;
+}
+
 .footer nav {
   padding-top: 1.75rem;
   border-top: var(--rule);
@@ -47,7 +65,8 @@
   text-decoration: none;
 }
 
-.footer li a:hover {
+.footer li a:hover,
+.brand address a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;

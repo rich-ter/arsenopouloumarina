@@ -2,7 +2,6 @@ import localFont from 'next/font/local';
 import { languages } from '@/content';
 import { reach } from '@/content/shared';
 import '@/app/globals.css';
-import Contact from './Contact';
 import Footer from './Footer';
 import Header from './Header';
 import Motion from './Motion';
@@ -49,15 +48,13 @@ export default function Shell({ t, children }) {
             hrefs: hrefs(pages),
           }))}
           name={t.hero.name}
-          links={[t.pages.services, t.pages.practitioner].map(({ href, label }) => ({ href, label }))}
+          links={[t.pages.services, t.pages.practitioner, t.pages.contact].map(({ href, label }) => ({ href, label }))}
           home={t.pages.home.href}
-          contact={t.contact.title}
           reach={reach}
           menu={t.menu}
           labels={t.labels}
         />
         {children}
-        <Contact t={t} />
         <Footer t={t} />
         <Motion />
       </body>

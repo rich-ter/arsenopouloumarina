@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { reach } from '@/content/shared';
 import marina from '@/images/marina-arsenopoulou-diamesolavitria-larisa.jpg';
 import Credentials from './Credentials';
@@ -6,7 +7,7 @@ import Split from './Split';
 import s from './Hero.module.css';
 
 export default function Hero({ t }) {
-  const { contact, hero } = t;
+  const { hero, pages } = t;
   const phone = reach.phones[0];
   return (
     <Split
@@ -28,9 +29,9 @@ export default function Hero({ t }) {
         </span>
       </h1>
       <div className={`actions follow ${s.actions}`} style={{ '--wait': '0.6s' }}>
-        <a className="button light" href="#contact">
-          {contact.title}
-        </a>
+        <Link className="button light" href={pages.contact.href}>
+          {pages.contact.label}
+        </Link>
         <a className="button outline" href={phone.href}>
           <Icon name="phone" size={20} />
           {phone.label}

@@ -1,8 +1,17 @@
 .office {
   --gap: 0.5rem;
-  padding: var(--space) var(--pad);
+  padding: var(--space) var(--pad) 0;
   background: var(--navy);
   color: #fff;
+}
+
+/* The footer below is navy too, so a hairline keeps the two apart. */
+.office::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-top: calc(var(--space) * 0.8);
+  background: rgb(255 255 255 / 0.16);
 }
 
 .kicker {

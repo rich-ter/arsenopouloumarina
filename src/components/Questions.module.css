@@ -1,0 +1,9 @@
+.link {
+  text-decoration: underline 1px rgb(16 38 60 / 0.35);
+  text-underline-offset: 0.24em;
+  transition: text-decoration-color 0.25s;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}

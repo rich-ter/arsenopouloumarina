@@ -5,11 +5,18 @@ import marina from '@/images/marina-arsenopoulou-diamesolavitria-larisa.jpg';
 import portrait from '@/images/marina-arsenopoulou-dikigoros-larisa.jpg';
 import board from '@/images/marina-arsenopoulou-mediation.jpg';
 import library from '@/images/grafeio-diamesolavisis-larisa-vivliothiki.jpg';
+import meetings from '@/images/grafeio-diamesolavisis-larisa-synantiseis.jpg';
+import reading from '@/images/marina-arsenopoulou-ekpaidefsi-diamesolaviton.jpg';
 
 export const full = (href) => (href === '/' ? url : url + href);
 
 // The photos of each page, the main one first. For the sitemap and the structured data.
-const shown = { home: [marina, board], services: [library, board], practitioner: [portrait, board, office] };
+const shown = {
+  home: [marina, board, office],
+  services: [library, board, reading],
+  practitioner: [portrait, board, meetings],
+  contact: [office, board],
+};
 export const photos = (key) => shown[key].map(({ src }) => url + src);
 
 // The share image is served by the deployment itself, so a preview link shows its card too.
@@ -20,6 +27,7 @@ export const layoutMetadata = ({ lang, locale, pages, siteName }) => ({
   metadataBase: new URL(origin),
   title: pages.home.title,
   description: pages.home.description,
+  robots: { 'max-image-preview': 'large' },
   openGraph: {
     type: 'website',
     locale,
@@ -40,16 +48,31 @@ export const metadataFor = ({ pages }, key) => {
 };
 
 const ref = (name) => ({ '@id': `${url}/#${name}` });
+const cedr = 'Centre for Effective Dispute Resolution (CEDR)';
 const credential = (name, organization) => ({
   '@type': 'EducationalOccupationalCredential',
   name,
   recognizedBy: { '@type': 'Organization', name: organization },
 });
 
+// What a page is, where that is more than a page.
+const kinds = { practitioner: 'ProfilePage', contact: ['ContactPage', 'FAQPage'] };
+const subject = {
+  practitioner: () => ({ mainEntity: ref('marina') }),
+  contact: ({ questions }) => ({
+    about: [ref('office'), ref('marina')],
+    mainEntity: questions.items.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  }),
+};
+
 // The same facts as on the page, in the form search engines read (schema.org).
-export const schemaFor = ({ lang, siteName, pages, hero, services, training, schema }, key) => {
+export const schemaFor = (t, key) => {
+  const { lang, siteName, pages, hero, services, training, schema } = t;
   const { title, description, href, label } = pages[key];
-  const isProfile = key === 'practitioner';
   const city = { '@type': 'City', name: schema.city };
   return {
     '@context': 'https://schema.org',
@@ -64,7 +87,7 @@ export const schemaFor = ({ lang, siteName, pages, hero, services, training, sch
         publisher: ref('office'),
       },
       {
-        '@type': isProfile ? 'ProfilePage' : 'WebPage',
+        '@type': kinds[key] ?? 'WebPage',
         '@id': `${full(href)}#webpage`,
         url: full(href),
         name: title,
@@ -72,7 +95,7 @@ export const schemaFor = ({ lang, siteName, pages, hero, services, training, sch
         inLanguage: lang,
         isPartOf: ref('website'),
         primaryImageOfPage: { '@type': 'ImageObject', url: photos(key)[0] },
-        ...(isProfile ? { mainEntity: ref('marina') } : { about: [ref('office'), ref('marina')] }),
+        ...(subject[key]?.(t) ?? { about: [ref('office'), ref('marina')] }),
       },
       ...(key === 'home'
         ? []
@@ -132,8 +155,9 @@ export const schemaFor = ({ lang, siteName, pages, hero, services, training, sch
         memberOf: { '@type': 'Organization', name: schema.barAssociation },
         alumniOf: schema.universities.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
         hasCredential: [
-          credential(schema.greekAccreditation.name, schema.greekAccreditation.by),
-          credential('CEDR Accredited Mediator', 'Centre for Effective Dispute Resolution (CEDR)'),
+          ...schema.accreditations.map((name) => credential(name, schema.ministry)),
+          credential('CEDR Accredited Mediator', cedr),
+          credential('CEDR Trainer', cedr),
           credential('ADRg Accredited Workplace Mediator', 'ADR Group'),
         ],
         knowsAbout: [...services.items, training].map((area) => area.title),

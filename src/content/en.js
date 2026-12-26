@@ -30,6 +30,13 @@ const en = {
       description:
         'Marina Arsenopoulou has been a lawyer in Larissa since 1994. She is an accredited mediator in Greece and the United Kingdom and a trainer of mediators.',
     },
+    contact: {
+      href: '/en/contact',
+      label: 'Contact',
+      title: 'Contact | Marina Arsenopoulou, Mediator in Larissa, Greece',
+      description:
+        'Contact mediator and lawyer Marina Arsenopoulou in Larissa, Greece: +30 2410 532920, 6 Ionos Dragoumi Street. Answers to frequently asked questions.',
+    },
   },
 
   menu: {
@@ -42,7 +49,7 @@ const en = {
       { href: '/en/services#mediationtraining', label: 'Training of Mediators' },
       { href: '/en/mediator', label: 'The Mediator' },
       { href: '/en/mediator#office', label: 'Our Space' },
-      { href: '#contact', label: 'Contact' },
+      { href: '/en/contact', label: 'Contact' },
     ],
   },
 
@@ -208,6 +215,48 @@ const en = {
     address: '6 Ionos Dragoumi Street, Larissa\u00a041222,\u00a0Greece',
   },
 
+  questions: {
+    title: 'Frequently asked questions',
+    items: [
+      {
+        question: 'How do I choose a mediator in Larissa?',
+        answer:
+          'The choice is crucial to the outcome: the more experienced and the better trained the mediator, the better placed he or she is to deal with complex or sensitive issues. Marina Arsenopoulou is an accredited mediator in Greece and the United Kingdom, a lawyer in Larissa since 1994 and a trainer of mediators.',
+        link: { words: 'accredited mediator', href: '/en/mediator' },
+      },
+      {
+        question: 'Which disputes do you take on?',
+        answer:
+          'Family, commercial and civil disputes, as well as disputes in the workplace. The Centre also offers school mediation and the training of mediators.',
+        link: { words: 'Family, commercial and civil disputes', href: '/en/services' },
+      },
+      {
+        question: 'Can mediation help in a divorce?',
+        answer:
+          'Yes. Matters such as custody, maintenance, contact and the settlement of assets acquired during the marriage are discussed in confidence and can be settled by consent, guided by the interests of the children.',
+        link: { words: 'can be settled by consent', href: '/en/services#service-3' },
+      },
+      {
+        question: 'What force does a mediation agreement have?',
+        answer: 'It is mutually acceptable and fully valid, and it can acquire the force of an enforceable title.',
+      },
+      {
+        question: 'Is mediation confidential?',
+        answer:
+          'Yes. It takes place in a protective, confidential setting, without the publicity and attrition of litigation.',
+      },
+      {
+        question: 'Where can I train as a mediator in Larissa?',
+        answer:
+          'Marina Arsenopoulou is a certified Trainer of Mediators (CEDR Trainer) and has worked with the Mediator Training Institute of Larissa since 2013. She delivers programmes of basic, further and specialised training.',
+        link: {
+          words: 'programmes of basic, further and specialised training',
+          href: '/en/services#mediationtraining',
+        },
+      },
+    ],
+  },
+
   notFound: {
     title: 'Page not found',
     text: 'The address you opened does not exist or has changed.',
@@ -232,7 +281,8 @@ const en = {
     jobTitle: ['Mediator', 'Lawyer', 'Trainer of Mediators'],
     barAssociation: 'Larissa Bar Association',
     universities: ['Aristotle University of Thessaloniki', 'Katholieke Universiteit Leuven'],
-    greekAccreditation: { name: 'Accredited Mediator', by: 'Ministry of Justice (Greece)' },
+    ministry: 'Ministry of Justice (Greece)',
+    accreditations: ['Accredited Mediator', 'Member of the Register of Family Mediators'],
   },
 };
 

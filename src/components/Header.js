@@ -8,7 +8,7 @@ import s from './Header.module.css';
 
 // Changing language opens the same page in the other one, at the section being read.
 const keepPlace = (e) => {
-  const passed = [...document.querySelectorAll('main [id]:is(section, div), #contact')].filter(
+  const passed = [...document.querySelectorAll('main [id]:is(section, div)')].filter(
     (el) => el.getBoundingClientRect().top < innerHeight / 3,
   );
   e.currentTarget.hash = scrollY > innerHeight / 3 && passed.length ? passed.at(-1).id : '';
@@ -17,7 +17,7 @@ const keepPlace = (e) => {
   } catch {}
 };
 
-export default function Header({ lang, languages, name, links, home, contact, reach, menu, labels }) {
+export default function Header({ lang, languages, name, links, home, reach, menu, labels }) {
   const path = usePathname();
   const panel = useRef(null);
   const phone = reach.phones[0];
@@ -51,7 +51,6 @@ export default function Header({ lang, languages, name, links, home, contact, re
             {label}
           </Link>
         ))}
-        <a href="#contact">{contact}</a>
       </nav>
 
       <div className={s.languages} role="group" aria-label={labels.language}>

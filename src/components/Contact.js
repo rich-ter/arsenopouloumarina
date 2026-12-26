@@ -3,20 +3,37 @@ import room from '@/images/grafeio-diamesolavisis-larisa.jpg';
 import Split from './Split';
 import s from './Contact.module.css';
 
-export default function Contact({ t: { contact } }) {
-  const { kicker, title, imageAlt } = contact;
+// How to reach her, in full. It closes the home page and, with `opening`, opens the contact page. Every other page has the
+// details in the footer.
+export default function Contact({ t: { contact, hero }, opening }) {
+  const Title = opening ? 'h1' : 'h2';
   return (
     <Split
       id="contact"
-      tone="white"
-      className={s.contact}
-      photo={{ src: room, alt: imageAlt, focus: '38% 100%', placeholder: 'blur' }}
+      tone={opening ? 'navy' : 'white'}
+      textFirst
+      className={`${s.contact} ${opening ? s.opening : ''}`}
+      photo={{
+        src: room,
+        alt: contact.imageAlt,
+        focus: '38% 100%',
+        placeholder: 'blur',
+        ...(opening && { preload: true, fetchPriority: 'high' }),
+      }}
       aria-labelledby="contact-title"
     >
-      <p className="kicker">{kicker}</p>
-      <h2 id="contact-title" className="ink" data-reveal="">
-        {title}
-      </h2>
+      <p className={`kicker ${opening ? 'ink' : ''}`}>{contact.kicker}</p>
+      <Title id="contact-title" className="ink" data-reveal="">
+        {contact.title}
+        {opening && (
+          <>
+            {' '}
+            <span className="under">
+              {hero.name} <span>{hero.role}</span>
+            </span>
+          </>
+        )}
+      </Title>
       <dl>
         <div className="rule" data-reveal="">
           <dt>{contact.phonesLabel}</dt>
