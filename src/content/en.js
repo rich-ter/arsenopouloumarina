@@ -216,11 +216,6 @@ const en = {
       title: 'Where to find us',
       directions: 'Get directions',
       label: 'Map: the office at 6 Ionos Dragoumi Street, Larissa',
-      zoomIn: 'Zoom in',
-      zoomOut: 'Zoom out',
-      scroll: 'Hold Ctrl to zoom the map',
-      scrollMac: 'Hold ⌘ to zoom the map',
-      touch: 'Use two fingers to move the map',
     },
   },
 

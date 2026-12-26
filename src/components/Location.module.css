@@ -1,92 +1,57 @@
 .location {
   position: relative;
   display: grid;
-  height: 42rem;
+  height: 40rem;
   align-items: end;
   overflow: clip;
-  background: #e9eef3;
+  background: #e6ecf2;
 }
 
-.map,
-.canvas {
+.map {
+  --left: 50%;
+  --top: 32%;
   position: absolute;
   inset: 0;
 }
 
-.canvas {
-  opacity: 0;
-  transition: opacity 0.9s;
+/* The office is in the middle of the drawing; this puts it in the middle of what the card leaves free. */
+.sheet {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: max(2400px, 140vw);
+  translate: -50% -50%;
 }
 
-.map[data-ready] .canvas {
-  opacity: 1;
+.sheet img {
+  width: 100%;
+  max-width: none;
 }
 
-/* What the map library needs, instead of its own style sheet. */
-.canvas :global(.maplibregl-canvas-container) {
+.names {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  cursor: grab;
+  width: 100%;
+  height: 100%;
+  fill: #40566c;
+  stroke: #fff;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 15px;
+  text-anchor: middle;
 }
 
-.canvas :global(.maplibregl-canvas-container:active) {
-  cursor: grabbing;
-}
-
-.canvas :global(.maplibregl-canvas-container),
-.canvas :global(.maplibregl-canvas) {
-  touch-action: pan-x pan-y;
-}
-
-.canvas :global(.maplibregl-canvas),
-.canvas .pin {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-.canvas :global(.maplibregl-cooperative-gesture-screen) {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-  background: rgb(8 29 50 / 0.55);
-  color: #fff;
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.6s 0.6s;
-}
-
-.canvas :global(.maplibregl-cooperative-gesture-screen.maplibregl-show) {
-  opacity: 1;
-  transition: opacity 0.1s;
-}
-
-.canvas :global(.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message),
-.canvas :global(.maplibregl-control-container) {
-  display: none;
-}
-
-@media (hover: none) {
-  .canvas :global(.maplibregl-cooperative-gesture-screen .maplibregl-desktop-message) {
-    display: none;
-  }
-
-  .canvas :global(.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message) {
-    display: block;
-  }
+.ours {
+  fill: var(--navy);
+  font-weight: 600;
 }
 
 .pin {
-  pointer-events: none;
-}
-
-.pin svg {
-  display: block;
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  translate: -50% 2px;
   fill: var(--navy);
   stroke: #fff;
   stroke-width: 2;
@@ -96,30 +61,6 @@
 .pin circle {
   fill: var(--brass);
   stroke: none;
-}
-
-.zoom {
-  position: absolute;
-  top: 1.25rem;
-  right: var(--pad);
-  display: grid;
-  border: 1px solid var(--line);
-  background: #fff;
-}
-
-.zoom button {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-}
-
-.zoom button + button {
-  border-top: 1px solid var(--line);
-}
-
-.zoom button:hover {
-  background: var(--mist);
 }
 
 .card {
@@ -148,13 +89,10 @@
   color: var(--soft);
   font-size: 0.75rem;
   line-height: 1.5;
-}
-
-.credit a {
   text-decoration: none;
 }
 
-.credit a:hover {
+.credit:hover {
   text-decoration: underline;
 }
 
@@ -162,6 +100,11 @@
   .location {
     height: min(40rem, 82svh);
     align-items: center;
+  }
+
+  .map {
+    --left: 68%;
+    --top: 52%;
   }
 
   .card {

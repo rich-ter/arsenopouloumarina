@@ -1,0 +1,164 @@
+import { VectorTile } from '@mapbox/vector-tile';
+import Pbf from 'pbf';
+import { reach } from '@/content/shared';
+
+// The streets around the office, drawn once, when the site is built. The data is OpenStreetMap's, through OpenFreeMap (no
+// key, no cookies). Visitors get a finished drawing and never contact anyone else for it.
+export const size = { width: 2400, height: 1080 };
+const zoom = 14;
+const metresPerPixel = 0.72;
+
+const { latitude, longitude } = reach.place;
+const rad = (latitude * Math.PI) / 180;
+const tilePixels = (40075016.7 * Math.cos(rad)) / 2 ** zoom / metresPerPixel;
+const office = [((longitude + 180) / 360) * 2 ** zoom, ((1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2) * 2 ** zoom];
+const middle = { x: size.width / 2, y: size.height / 2 };
+
+const get = async (url) => {
+  const answer = await fetch(url, { cache: 'force-cache', signal: AbortSignal.timeout(20000) });
+  if (!answer.ok) throw new Error(`${url}: ${answer.status}`);
+  return answer;
+};
+
+const range = (centre, half) => {
+  const from = Math.floor(centre - half);
+  return Array.from({ length: Math.floor(centre + half) - from + 1 }, (_, i) => from + i);
+};
+
+// Every feature near the office as { layer, type, properties, lines }, in pixels of the drawing.
+const load = async () => {
+  const { tiles } = await (await get('https://tiles.openfreemap.org/planet')).json();
+  const xs = range(office[0], middle.x / tilePixels);
+  const ys = range(office[1], middle.y / tilePixels);
+  const parts = await Promise.all(
+    xs.flatMap((x) =>
+      ys.map(async (y) => {
+        const url = tiles[0].replace('{z}', zoom).replace('{x}', x).replace('{y}', y);
+        const { layers } = new VectorTile(new Pbf(await (await get(url)).arrayBuffer()));
+        return Object.values(layers).flatMap((layer) =>
+          Array.from({ length: layer.length }, (_, i) => {
+            const feature = layer.feature(i);
+            const place = (p) => ({
+              x: middle.x + (x + p.x / layer.extent - office[0]) * tilePixels,
+              y: middle.y + (y + p.y / layer.extent - office[1]) * tilePixels,
+            });
+            return {
+              layer: layer.name,
+              type: feature.type,
+              properties: feature.properties,
+              lines: feature.loadGeometry().map((line) => line.map(place)),
+            };
+          }),
+        );
+      }),
+    ),
+  );
+  return parts
+    .flat()
+    .filter(({ lines }) =>
+      lines.some((line) => line.some(({ x, y }) => x > -40 && y > -40 && x < size.width + 40 && y < size.height + 40)),
+    );
+};
+
+// Without a connection the site can still be worked on: the map is an empty field. A real build has to have it.
+let loading;
+const features = () =>
+  (loading ??= load().catch((error) => {
+    if (process.env.VERCEL) throw error;
+    console.warn('The map is left empty:', error.message);
+    return [];
+  }));
+
+const path = (found, close) =>
+  found
+    .flatMap(({ lines }) => lines)
+    .map((line) => `M${line.map(({ x, y }) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}${close ? 'Z' : ''}`)
+    .join('');
+
+const inside = (ring) =>
+  ring.reduce((odd, a, i) => {
+    const b = ring.at(i - 1);
+    const crosses = a.y > middle.y !== b.y > middle.y;
+    return crosses && middle.x < ((b.x - a.x) * (middle.y - a.y)) / (b.y - a.y) + a.x ? !odd : odd;
+  }, false);
+
+const roads = [
+  { classes: ['path', 'pedestrian'], width: 5 },
+  { classes: ['service'], width: 5 },
+  { classes: ['minor', 'busway'], width: 9 },
+  { classes: ['tertiary', 'secondary'], width: 14 },
+  { classes: ['primary', 'trunk', 'motorway'], width: 17 },
+];
+
+export const drawing = async () => {
+  const all = await features();
+  const area = (name, test = () => true) => all.filter((f) => f.type === 3 && f.layer === name && test(f));
+  const fill = (color, found) => `<path fill="${color}" d="${path(found, true)}"/>`;
+  const line = ({ classes, width }) =>
+    `<path stroke-width="${width}" d="${path(all.filter((f) => f.type === 2 && f.layer === 'transportation' && classes.includes(f.properties.class)))}"/>`;
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size.width} ${size.height}" fill-rule="evenodd">`,
+    `<path fill="#e6ecf2" d="M0 0h${size.width}v${size.height}H0z"/>`,
+    fill('#d3e0d9', [...area('landcover', (f) => ['grass', 'wood'].includes(f.properties.class)), ...area('park')]),
+    fill('#b9cadb', area('water')),
+    `<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">${roads.map(line).join('')}</g>`,
+    `<g stroke="#c9d4df" stroke-width=".8">${fill('#d8e0e9', area('building'))}</g>`,
+    fill('#c8a76a', area('building', ({ lines }) => lines.some(inside)).slice(0, 1)),
+    '</svg>',
+  ].join('');
+};
+
+// Street names, each laid along a straight stretch of its street and clear of the others.
+export const streetNames = async (lang, ours) => {
+  const letter = 7.6;
+  const taken = [{ x: middle.x, y: middle.y - 26, r: 46 }];
+  const placed = [];
+  const streets = (await features())
+    .filter((f) => f.type === 2 && f.layer === 'transportation_name')
+    .map(({ properties: p, lines }) => ({
+      name: p[`name:${lang}`] ?? (lang === 'el' ? undefined : p['name:latin']) ?? p.name,
+      ours: p.name === ours,
+      minor: ['path', 'service', 'pedestrian'].includes(p.class),
+      lines,
+    }))
+    .filter(({ name }) => name)
+    .sort((a, b) => b.ours - a.ours || a.minor - b.minor);
+
+  for (const { name, ours: mine, lines } of streets) {
+    const length = name.length * letter + 12;
+    for (const points of lines) {
+      const spots = points.slice(1).flatMap((b, i) => {
+        // From each corner, the furthest point that can still be reached in a straight line.
+        const a = points[i];
+        let end = b;
+        for (const next of points.slice(i + 2)) {
+          const bend = Math.abs(Math.atan2(next.y - a.y, next.x - a.x) - Math.atan2(end.y - a.y, end.x - a.x));
+          if (bend > 0.045 && bend < 2 * Math.PI - 0.045) break;
+          end = next;
+        }
+        const reachable = Math.hypot(end.x - a.x, end.y - a.y);
+        const count = Math.floor(reachable / length);
+        return Array.from({ length: count }, (_, n) => {
+          const t = (n + 0.5) / count;
+          let angle = (Math.atan2(end.y - a.y, end.x - a.x) * 180) / Math.PI;
+          if (angle > 90) angle -= 180;
+          if (angle <= -90) angle += 180;
+          return { x: a.x + (end.x - a.x) * t, y: a.y + (end.y - a.y) * t, angle };
+        });
+      });
+      const far = ({ x, y }) => Math.hypot(x - middle.x, y - middle.y);
+      for (const spot of spots.sort((a, b) => far(a) - far(b))) {
+        const turn = (spot.angle * Math.PI) / 180;
+        const dots = Array.from({ length: Math.ceil(length / 16) + 1 }, (_, n) => {
+          const along = -length / 2 + n * 16;
+          return { x: spot.x + Math.cos(turn) * along, y: spot.y + Math.sin(turn) * along, r: 11 };
+        });
+        const again = placed.some((p) => p.name === name && Math.hypot(p.x - spot.x, p.y - spot.y) < 420);
+        if (again || dots.some((d) => taken.some((o) => Math.hypot(d.x - o.x, d.y - o.y) < d.r + o.r))) continue;
+        taken.push(...dots);
+        placed.push({ name, ours: mine, ...spot });
+      }
+    }
+  }
+  return placed.filter(({ x, y }) => x > 0 && y > 0 && x < size.width && y < size.height);
+};

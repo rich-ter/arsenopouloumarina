@@ -50,6 +50,12 @@ A new page needs an entry in `pages` in both content files, its photos in `src/l
 
 - From 1 March 2027 the new mediation code (Law 5344/2026) applies. The texts mention Law 4640/2019 in `mediation` and `training`; Marina has to say what they should say then.
 
+## The map
+
+- The map on the contact page is drawn when the site is built (`src/lib/map.js`), from OpenStreetMap data served by OpenFreeMap. It is a plain image with the street names over it; visitors load nothing from other companies.
+- The office's position is `place` in `src/content/shared.js`. The credit to OpenStreetMap has to stay.
+- Without a connection the site still builds on your computer, with an empty map. On Vercel the build stops instead, and the site stays as it was.
+
 ## Animations
 
 One idea throughout: things are written, or drawn, from left to right, as with a pen. Titles are written, hairlines drawn, photos uncovered, and the word on the whiteboard is written as it comes into view (`Board.js`: a patch of clean board lies over the word and is taken away).
