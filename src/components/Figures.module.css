@@ -27,7 +27,7 @@
 
 .figures dd {
   font-family: var(--serif);
-  font-size: min(14.4vw, clamp(3.375rem, 2.2rem + 4.4vw, 6.75rem));
+  font-size: min(13.8vw, clamp(3.375rem, 2.2rem + 4.4vw, 6.75rem));
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--navy);

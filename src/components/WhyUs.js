@@ -9,7 +9,7 @@ export default function WhyUs({ t }) {
   const { title, points, closing, imageAlt } = t.whyUs;
   const marina = t.pages.practitioner;
   const { props: wide } = getImageProps({ src: shelves, alt: imageAlt, sizes: '100vw' });
-  // A phone is too narrow for the whole cabinet, so it gets its own crop around the CEDR certificate.
+  // A phone is too narrow for the whole cabinet, so it gets its own crop: the CEDR certificate and its neighbours.
   const { props: phone } = getImageProps({ src: cedr, alt: imageAlt, sizes: '100vw' });
   return (
     <section id="why-us" aria-labelledby="why-title">

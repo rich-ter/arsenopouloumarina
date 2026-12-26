@@ -39,9 +39,9 @@ export default function Count({ value }) {
 
   return (
     <>
-      <span className="unseen">{value}</span>
+      <span className="unseen">{value}+</span>
       <span ref={ref} aria-hidden="true">
-        {shown}
+        {shown}+
       </span>
     </>
   );

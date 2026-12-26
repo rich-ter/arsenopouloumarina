@@ -117,12 +117,12 @@ const en = {
         text: 'With extensive experience in commercial and civil cases, and mindful of how much speed matters in resolving disputes, without the publicity and attrition of litigation and at a controlled cost, we use Mediation as the best way of reaching workable and mutually acceptable agreements for businesses and for anyone seeking a constructive solution to the matter that concerns them.',
       },
       {
-        title: 'Mediation in the workplace',
-        text: 'With the process of workplace Mediation we can deal preventively with stressful and counterproductive conflicts, and resolve various issues that may cause disputes at work. In this way employees are assured of good mental health, satisfaction in their work and high performance, while industrial peace is promoted in the working environment of the business.',
-      },
-      {
         title: 'Mediation in family disputes',
         text: 'We unreservedly favour Mediation in the sensitive area of family disputes, as it proves to be the most effective means of reaching workable agreements, guided by the interests of the children, on all the issues that arise in connection with a divorce. Destructive tension, conflict and litigation are avoided. Matters such as custody, maintenance, contact, the settlement of assets acquired during the marriage and many other personal and financial issues are discussed in a protective, confidential setting and can be settled by consent. In this way both parents can keep a harmonious relationship with the children, and a daily life can take shape that will work for everyone after the divorce as well.',
+      },
+      {
+        title: 'Mediation in the workplace',
+        text: 'With the process of workplace Mediation we can deal preventively with stressful and counterproductive conflicts, and resolve various issues that may cause disputes at work. In this way employees are assured of good mental health, satisfaction in their work and high performance, while industrial peace is promoted in the working environment of the business.',
       },
       {
         title: 'School Mediation',
@@ -238,7 +238,7 @@ const en = {
         question: 'Can mediation help in a divorce?',
         answer:
           'Yes. Matters such as custody, maintenance, contact and the settlement of assets acquired during the marriage are discussed in confidence and can be settled by consent, guided by the interests of the children.',
-        link: { words: 'can be settled by consent', href: '/en/services#service-3' },
+        link: { words: 'can be settled by consent', href: '/en/services#service-2' },
       },
       {
         question: 'What force does a mediation agreement have?',
