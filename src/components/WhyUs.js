@@ -1,12 +1,16 @@
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import Link from 'next/link';
 import shelves from '@/images/marina-arsenopoulou-pistopoiiseis.jpg';
+import cedr from '@/images/marina-arsenopoulou-pistopoiiseis-cedr.jpg';
 import p from './Points.module.css';
 import s from './WhyUs.module.css';
 
 export default function WhyUs({ t }) {
   const { title, points, closing, imageAlt } = t.whyUs;
   const marina = t.pages.practitioner;
+  const { props: wide } = getImageProps({ src: shelves, alt: imageAlt, sizes: '100vw' });
+  // A phone is too narrow for the whole cabinet, so it gets its own crop around the CEDR certificate.
+  const { props: phone } = getImageProps({ src: cedr, alt: imageAlt, sizes: '100vw' });
   return (
     <section id="why-us" aria-labelledby="why-title">
       <div className={p.points}>
@@ -22,7 +26,10 @@ export default function WhyUs({ t }) {
         </ul>
       </div>
       <div className={s.closing}>
-        <Image src={shelves} alt={imageAlt} placeholder="blur" sizes="100vw" />
+        <picture>
+          <source media="(max-width: 40rem)" srcSet={phone.srcSet} sizes={phone.sizes} />
+          <img {...wide} alt={imageAlt} />
+        </picture>
         <div>
           <p className="ink" data-reveal="">
             {closing}
