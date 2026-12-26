@@ -1,5 +1,5 @@
 import { VectorTile } from '@mapbox/vector-tile';
-import Pbf from 'pbf';
+import { PbfReader } from 'pbf';
 import { reach } from '@/content/shared';
 
 // The streets around the office, drawn once, when the site is built. The data is OpenStreetMap's, through OpenFreeMap (no
@@ -34,7 +34,7 @@ const load = async () => {
     xs.flatMap((x) =>
       ys.map(async (y) => {
         const url = tiles[0].replace('{z}', zoom).replace('{x}', x).replace('{y}', y);
-        const { layers } = new VectorTile(new Pbf(await (await get(url)).arrayBuffer()));
+        const { layers } = new VectorTile(new PbfReader(await (await get(url)).arrayBuffer()));
         return Object.values(layers).flatMap((layer) =>
           Array.from({ length: layer.length }, (_, i) => {
             const feature = layer.feature(i);
