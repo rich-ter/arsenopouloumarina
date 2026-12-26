@@ -48,7 +48,6 @@ const en = {
       { href: '/en#why-us', label: 'Why Us' },
       { href: '/en/services#mediationtraining', label: 'Training of Mediators' },
       { href: '/en/mediator', label: 'The Mediator' },
-      { href: '/en/mediator#office', label: 'Our Space' },
       { href: '/en/contact', label: 'Contact' },
     ],
   },
@@ -213,6 +212,16 @@ const en = {
     emailLabel: 'Email',
     addressLabel: 'Address',
     address: '6 Ionos Dragoumi Street, Larissa\u00a041222,\u00a0Greece',
+    map: {
+      title: 'Where to find us',
+      directions: 'Get directions',
+      label: 'Map: the office at 6 Ionos Dragoumi Street, Larissa',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      scroll: 'Hold Ctrl to zoom the map',
+      scrollMac: 'Hold ⌘ to zoom the map',
+      touch: 'Use two fingers to move the map',
+    },
   },
 
   questions: {

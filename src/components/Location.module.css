@@ -1,0 +1,180 @@
+.location {
+  position: relative;
+  display: grid;
+  height: 42rem;
+  align-items: end;
+  overflow: clip;
+  background: #e9eef3;
+}
+
+.map,
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+
+.map[data-ready] .canvas {
+  opacity: 1;
+}
+
+/* What the map library needs, instead of its own style sheet. */
+.canvas :global(.maplibregl-canvas-container) {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.canvas :global(.maplibregl-canvas-container:active) {
+  cursor: grabbing;
+}
+
+.canvas :global(.maplibregl-canvas-container),
+.canvas :global(.maplibregl-canvas) {
+  touch-action: pan-x pan-y;
+}
+
+.canvas :global(.maplibregl-canvas),
+.canvas .pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.canvas :global(.maplibregl-cooperative-gesture-screen) {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: rgb(8 29 50 / 0.55);
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s 0.6s;
+}
+
+.canvas :global(.maplibregl-cooperative-gesture-screen.maplibregl-show) {
+  opacity: 1;
+  transition: opacity 0.1s;
+}
+
+.canvas :global(.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message),
+.canvas :global(.maplibregl-control-container) {
+  display: none;
+}
+
+@media (hover: none) {
+  .canvas :global(.maplibregl-cooperative-gesture-screen .maplibregl-desktop-message) {
+    display: none;
+  }
+
+  .canvas :global(.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message) {
+    display: block;
+  }
+}
+
+.pin {
+  pointer-events: none;
+}
+
+.pin svg {
+  display: block;
+  fill: var(--navy);
+  stroke: #fff;
+  stroke-width: 2;
+  filter: drop-shadow(0 6px 8px rgb(8 29 50 / 0.3));
+}
+
+.pin circle {
+  fill: var(--brass);
+  stroke: none;
+}
+
+.zoom {
+  position: absolute;
+  top: 1.25rem;
+  right: var(--pad);
+  display: grid;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.zoom button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+}
+
+.zoom button + button {
+  border-top: 1px solid var(--line);
+}
+
+.zoom button:hover {
+  background: var(--mist);
+}
+
+.card {
+  position: relative;
+  margin: 0 var(--pad) 2.25rem;
+  padding: 1.75rem 1.5rem;
+  background: var(--navy);
+  color: #fff;
+}
+
+.card p {
+  margin-block: 0.7rem 1.5rem;
+  color: #cbd6e2;
+}
+
+.card :global(.button) {
+  width: 100%;
+}
+
+.credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.2rem 0.6rem;
+  background: rgb(255 255 255 / 0.8);
+  color: var(--soft);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.credit a {
+  text-decoration: none;
+}
+
+.credit a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 64rem) {
+  .location {
+    height: min(40rem, 82svh);
+    align-items: center;
+  }
+
+  .card {
+    width: min(27rem, 34vw);
+    margin: 0 0 0 var(--pad);
+    padding: 2.75rem 2.5rem;
+  }
+
+  .card h2 {
+    font-size: clamp(2rem, 1.2rem + 1.5vw, 2.75rem);
+  }
+
+  .card :global(.button) {
+    width: auto;
+  }
+}

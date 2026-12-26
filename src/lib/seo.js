@@ -121,6 +121,7 @@ export const schemaFor = (t, key) => {
         telephone: reach.phones.map((phone) => phone.href.replace('tel:', '')),
         email: reach.email,
         hasMap: reach.mapHref,
+        geo: { '@type': 'GeoCoordinates', ...reach.place },
         address: {
           '@type': 'PostalAddress',
           streetAddress: schema.street,

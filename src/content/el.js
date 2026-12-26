@@ -51,7 +51,6 @@ const el = {
       { href: '/#why-us', label: 'Γιατί Εμάς' },
       { href: '/ypiresies#mediationtraining', label: 'Εκπαίδευση Διαμεσολαβητών' },
       { href: '/diamesolavitria', label: 'Η Διαμεσολαβήτρια' },
-      { href: '/diamesolavitria#office', label: 'Ο Χώρος' },
       { href: '/epikoinonia', label: 'Επικοινωνία' },
     ],
   },
@@ -215,6 +214,16 @@ const el = {
     emailLabel: 'Ηλεκτρονική Διεύθυνση',
     addressLabel: 'Διεύθυνση',
     address: 'Ίωνος Δραγούμη 6, Λάρισα, ΤΚ 41222',
+    map: {
+      title: 'Πού θα μας βρείτε',
+      directions: 'Οδηγίες διαδρομής',
+      label: 'Χάρτης: το γραφείο στην οδό Ίωνος Δραγούμη 6, Λάρισα',
+      zoomIn: 'Μεγέθυνση',
+      zoomOut: 'Σμίκρυνση',
+      scroll: 'Κρατήστε πατημένο το Ctrl για μεγέθυνση του χάρτη',
+      scrollMac: 'Κρατήστε πατημένο το ⌘ για μεγέθυνση του χάρτη',
+      touch: 'Μετακινήστε τον χάρτη με δύο δάχτυλα',
+    },
   },
 
   // Short answers for people in a hurry, and for search and AI engines that quote a passage. Each one only repeats what the

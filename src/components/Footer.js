@@ -6,6 +6,8 @@ import s from './Footer.module.css';
 
 // The details are left out, by the styles, on the pages that show them in full just above.
 export default function Footer({ t: { contact, hero, menu } }) {
+  // Whole pages in the first column, sections of them in the second.
+  const links = [...menu.items].sort((a, b) => a.href.includes('#') - b.href.includes('#'));
   return (
     <footer className={s.footer}>
       <div className={s.brand}>
@@ -26,7 +28,7 @@ export default function Footer({ t: { contact, hero, menu } }) {
       <nav aria-labelledby="footer-menu">
         <p id="footer-menu">{menu.title}</p>
         <ul>
-          {menu.items.map(({ href, label }) => (
+          {links.map(({ href, label }) => (
             <li key={label}>
               <Link href={href}>{label}</Link>
             </li>

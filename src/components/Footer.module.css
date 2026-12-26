@@ -44,17 +44,28 @@ body:has(:global(#contact)) .brand address {
 .footer nav p,
 .credit p {
   color: #9fb1c3;
+}
+
+.footer nav p {
   font-size: 1.0625rem;
 }
 
-.footer ul {
-  margin-top: 0.6rem;
-  columns: 2;
-  column-gap: 1.5rem;
+.credit p {
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-.footer li {
-  break-inside: avoid;
+.footer ul {
+  display: grid;
+  grid-template: repeat(4, auto) / auto 1fr;
+  grid-auto-flow: column;
+  column-gap: clamp(1.75rem, 9vw, 5rem);
+  margin-top: 0.6rem;
+}
+
+/* The longest name may take two lines on a phone. It uses the empty place under it, so the rows stay level. */
+.footer li:nth-child(7) {
+  grid-row: span 2;
 }
 
 .footer li a {
@@ -73,22 +84,28 @@ body:has(:global(#contact)) .brand address {
 }
 
 .credit {
-  display: grid;
-  justify-items: start;
-  gap: 0.9rem;
-  padding-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
   border-top: var(--rule);
 }
 
+.credit a {
+  flex: none;
+}
+
 .credit img {
-  width: 11rem;
+  width: 6.5rem;
   filter: brightness(0) invert(1);
 }
 
 @media (min-width: 64rem) {
   .footer {
     grid-template-columns: 5fr 6fr;
-    gap: 4.5rem clamp(3rem, 7vw, 8rem);
+    align-items: first baseline;
+    gap: 4rem clamp(3rem, 7vw, 8rem);
     padding-block: 5.5rem 3rem;
   }
 
@@ -99,9 +116,6 @@ body:has(:global(#contact)) .brand address {
 
   .credit {
     grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 2.25rem;
+    padding-top: 1.5rem;
   }
 }

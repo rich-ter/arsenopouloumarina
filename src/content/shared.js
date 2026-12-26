@@ -12,6 +12,10 @@ export const reach = {
   email: 'arsenopouloumarina@gmail.com',
   mapHref:
     'https://www.google.com/maps/search/?api=1&query=%CE%8A%CF%89%CE%BD%CE%BF%CF%82+%CE%94%CF%81%CE%B1%CE%B3%CE%BF%CF%8D%CE%BC%CE%B7+6%2C+%CE%9B%CE%AC%CF%81%CE%B9%CF%83%CE%B1+41222',
+  directionsHref:
+    'https://www.google.com/maps/dir/?api=1&destination=%CE%8A%CF%89%CE%BD%CE%BF%CF%82+%CE%94%CF%81%CE%B1%CE%B3%CE%BF%CF%8D%CE%BC%CE%B7+6%2C+%CE%9B%CE%AC%CF%81%CE%B9%CF%83%CE%B1+41222',
+  // The building, as OpenStreetMap has it.
+  place: { latitude: 39.637996, longitude: 22.4147245 },
   postalCode: '41222',
 };
 
