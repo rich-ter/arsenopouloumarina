@@ -103,7 +103,14 @@ export const drawing = async () => {
     fill('#b9cadb', area('water')),
     `<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">${roads.map(line).join('')}</g>`,
     `<g stroke="#c9d4df" stroke-width=".8">${fill('#d8e0e9', area('building'))}</g>`,
-    fill('#c8a76a', area('building', ({ lines }) => lines.some(inside)).slice(0, 1)),
+    // Her building. The outlines come in groups, so it is looked for among all of them.
+    fill('#c8a76a', [
+      {
+        lines: area('building')
+          .flatMap(({ lines }) => lines.filter(inside))
+          .slice(0, 1),
+      },
+    ]),
     '</svg>',
   ].join('');
 };
@@ -111,7 +118,7 @@ export const drawing = async () => {
 // Street names, each laid along a straight stretch of its street and clear of the others.
 export const streetNames = async (lang, ours) => {
   const letter = 7.6;
-  const taken = [{ x: middle.x, y: middle.y - 26, r: 46 }];
+  const taken = [{ x: middle.x, y: middle.y - 30, r: 34 }];
   const placed = [];
   const streets = (await features())
     .filter((f) => f.type === 2 && f.layer === 'transportation_name')
@@ -124,6 +131,7 @@ export const streetNames = async (lang, ours) => {
     .filter(({ name }) => name)
     .sort((a, b) => b.ours - a.ours || a.minor - b.minor);
 
+  let named = false;
   for (const { name, ours: mine, lines } of streets) {
     const length = name.length * letter + 12;
     for (const points of lines) {
@@ -137,7 +145,8 @@ export const streetNames = async (lang, ours) => {
           end = next;
         }
         const reachable = Math.hypot(end.x - a.x, end.y - a.y);
-        const count = Math.floor(reachable / length);
+        // Her own street gets its name even where it is a little short for it.
+        const count = Math.floor(reachable / (mine ? length * 0.8 : length));
         return Array.from({ length: count }, (_, n) => {
           const t = (n + 0.5) / count;
           let angle = (Math.atan2(end.y - a.y, end.x - a.x) * 180) / Math.PI;
@@ -153,8 +162,10 @@ export const streetNames = async (lang, ours) => {
           const along = -length / 2 + n * 16;
           return { x: spot.x + Math.cos(turn) * along, y: spot.y + Math.sin(turn) * along, r: 11 };
         });
+        if (mine && named) continue;
         const again = placed.some((p) => p.name === name && Math.hypot(p.x - spot.x, p.y - spot.y) < 420);
         if (again || dots.some((d) => taken.some((o) => Math.hypot(d.x - o.x, d.y - o.y) < d.r + o.r))) continue;
+        named ||= mine;
         taken.push(...dots);
         placed.push({ name, ours: mine, ...spot });
       }
